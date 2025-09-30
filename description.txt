@@ -1,0 +1,21 @@
+Cursed Ascension is a roguelike mod inspired by Starcraft 2 roguelike custom campaigns by Amith and the would you rather mod.
+In this mode after defeating a boss you will be given a choice permanent buffs.
+After which you will be forced to choose one curses per difficulty of the world (Classic = 1,Expert = 2, Master = 3).
+[hr][/hr]
+Example buffs: 
+[list]
+	Common: 10% more health (stackable)
+	Uncommon: Gain random potion buff permanently
+	Rare: Chance to craft 2 when crafting an item
+	Epic: Double ore drops
+	Legendary: Gain infinite ammo
+[/list]
+[hr][/hr] 
+Example curses: 
+[list]
+	Increase enemy damage
+	Killing an enemy has a chance to spawn a random hardmode mob
+	Increase all mana costs by 20% per stack
+	Bosses revive one time
+	Your minimap no longer updates
+[/list]

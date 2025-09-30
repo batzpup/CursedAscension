@@ -1,0 +1,3 @@
+displayName = Cursed Ascension Roguelike
+author = Batzpup
+version = 0.1

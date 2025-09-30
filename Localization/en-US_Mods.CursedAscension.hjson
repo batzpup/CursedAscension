@@ -1,0 +1,391 @@
+Configs: {
+	CAModConfigServer: {
+		ExtraManaCostPercent: {
+			Tooltip: ""
+			Label: Extra Mana Cost (% per stack)
+		}
+
+		BurningRageDuration: {
+			Tooltip: ""
+			Label: Burning Rage Duration (seconds)
+		}
+
+		BurningRageDps: {
+			Tooltip: ""
+			Label: Burning Rage Dps (per stack)
+		}
+
+		ShivaSlowAmount: {
+			Tooltip: ""
+			Label: Shiva Slow Amount (%)
+		}
+
+		Headers: {
+			Effects: Effects
+			Common: Common Header
+			Uncommon: Uncommon Header
+			Rare: Rare Header
+			Epic: Epic Header
+			Legendary: Legendary Header
+			Curses: Curses Header
+		}
+
+		DisplayName: Server Config
+
+		ShivaSlowAmountPercentage: {
+			Label: Shiva Slow Amount Percentage
+			Tooltip: ""
+		}
+
+		FlatHealthAmount: {
+			Label: Flat Health Amount
+			Tooltip: ""
+		}
+
+		ExtraLuckAmount: {
+			Label: Extra Luck Amount
+			Tooltip: ""
+		}
+
+		CheaperShopsAmount: {
+			Label: Cheaper Shops Amount
+			Tooltip: ""
+		}
+
+		HealthRegenAmount: {
+			Label: Health Regen Amount
+			Tooltip: ""
+		}
+
+		ManaRegenAmount: {
+			Label: Mana Regen Amount
+			Tooltip: ""
+		}
+
+		KnockbackAmount: {
+			Label: Knockback Amount
+			Tooltip: ""
+		}
+
+		FasterMiningAmount: {
+			Label: Faster Mining Amount
+			Tooltip: ""
+		}
+
+		FasterPlacementAmount: {
+			Label: Faster Placement Amount
+			Tooltip: ""
+		}
+
+		FishingPowerAmount: {
+			Label: Fishing Power Amount
+			Tooltip: ""
+		}
+
+		IfritDps: {
+			Label: Ifrit Dps
+			Tooltip: ""
+		}
+
+		PercentHealthAmount: {
+			Label: Percent Health Amount
+			Tooltip: ""
+		}
+
+		FasterSummonMSAmount: {
+			Label: Faster Summon M S Amount
+			Tooltip: ""
+		}
+
+		FasterSummonASAmount: {
+			Label: Faster Summon A S Amount
+			Tooltip: ""
+		}
+
+		EnduranceAmount: {
+			Label: Endurance Amount
+			Tooltip: ""
+		}
+
+		MovespeedAmount: {
+			Label: Movespeed Amount
+			Tooltip: ""
+		}
+
+		ExtraCoinPercentAmount: {
+			Label: Extra Coin Percent Amount
+			Tooltip: ""
+		}
+
+		BuffDurationAmount: {
+			Label: Buff Duration Amount
+			Tooltip: ""
+		}
+
+		InstaKillChanceBase: {
+			Label: Insta Kill Chance Base
+			Tooltip: ""
+		}
+
+		InstaKillChancePerStack: {
+			Label: Insta Kill Chance Per Stack
+			Tooltip: ""
+		}
+
+		ExtraRerollAmount: {
+			Label: Extra Reroll Amount
+			Tooltip: ""
+		}
+
+		FlatMoneyMin: {
+			Label: Flat Money Min
+			Tooltip: ""
+		}
+
+		FlatMoneyMax: {
+			Label: Flat Money Max
+			Tooltip: ""
+		}
+
+		ExtraCraftChance: {
+			Label: Extra Craft Chance
+			Tooltip: ""
+		}
+
+		HealAbilityAmount: {
+			Label: Heal Ability Amount
+			Tooltip: ""
+		}
+
+		HealAbilityCdSeconds: {
+			Label: Heal Ability Cd Seconds
+			Tooltip: ""
+		}
+
+		AllDamageBoostAmount: {
+			Label: All Damage Boost Amount
+			Tooltip: ""
+		}
+
+		ShivaSlowMultiplier: {
+			Label: Shiva Slow Multiplier
+			Tooltip: ""
+		}
+
+		GlassPlayerDamageBoost: {
+			Label: Glass Player Damage Boost
+			Tooltip: ""
+		}
+
+		GlassPlayerMaxHealthPercent: {
+			Label: Glass Player Max Health Percent
+			Tooltip: ""
+		}
+
+		FallDamageIncrease: {
+			Label: Fall Damage Increase
+			Tooltip: ""
+		}
+
+		GodNpcDamageIncrease: {
+			Label: God Npc Damage Increase
+			Tooltip: ""
+		}
+
+		GodNpcASIncrease: {
+			Label: God Npc A S Increase
+			Tooltip: ""
+		}
+
+		TeleportCd: {
+			Label: Teleport Cd
+			Tooltip: ""
+		}
+
+		BillionareMinDropAmount: {
+			Label: Billionare Min Drop Amount
+			Tooltip: ""
+		}
+
+		ExtraManaCostMultiplier: {
+			Label: Extra Mana Cost Multiplier
+			Tooltip: ""
+		}
+
+		BulkUpHpIncrease: {
+			Label: Bulk Up Hp Increase
+			Tooltip: ""
+		}
+
+		BurningRageDPS: {
+			Label: Burning Rage D P S
+			Tooltip: ""
+		}
+
+		FasterInfectionRate: {
+			Label: Faster Infection Rate
+			Tooltip: ""
+		}
+
+		HardmodeEnemyChance: {
+			Label: Hardmode Enemy Chance
+			Tooltip: ""
+		}
+
+		MisfireBaseChance: {
+			Label: Misfire Base Chance
+			Tooltip: ""
+		}
+
+		MisfirePerStack: {
+			Label: Misfire Per Stack
+			Tooltip: ""
+		}
+
+		GravFlipChance: {
+			Label: Grav Flip Chance
+			Tooltip: ""
+		}
+
+		OnHitDebuffChance: {
+			Label: On Hit Debuff Chance
+			Tooltip: ""
+		}
+
+		OnHitDebuffDuration: {
+			Label: On Hit Debuff Duration
+			Tooltip: ""
+		}
+
+		ScreenFadeDuration: {
+			Label: Screen Fade Duration
+			Tooltip: ""
+		}
+
+		LoseMoneyAmountPercentage: {
+			Label: Lose Money Amount Percentage
+			Tooltip: ""
+		}
+
+		spacing: {
+			Label: spacing
+			Tooltip: ""
+		}
+
+		GlassPlayerMaxHealthReduction: {
+			Label: Glass Player Max Health Reduction
+			Tooltip: ""
+		}
+
+		TeleportCdSeconds: {
+			Label: Teleport Cd Seconds
+			Tooltip: ""
+		}
+
+		OnHitDebuffDurationSeconds: {
+			Label: On Hit Debuff Duration Seconds
+			Tooltip: ""
+		}
+
+		SwarmAdditionalSpawnCount: {
+			Label: Swarm Additional Spawn Count
+			Tooltip: ""
+		}
+
+		SwarmHealthReduction: {
+			Label: Swarm Health Reduction
+			Tooltip: ""
+		}
+
+		IfritDurationSeconds: {
+			Label: Ifrit Duration Seconds
+			Tooltip: ""
+		}
+
+		BurningRageDurationSeconds: {
+			Label: Burning Rage Duration Seconds
+			Tooltip: ""
+		}
+
+		ShivaDurationSeconds: {
+			Label: Shiva Duration Seconds
+			Tooltip: ""
+		}
+
+		EliteEnemyBaseChance: {
+			Label: Elite Enemy Base Chance
+			Tooltip: ""
+		}
+
+		EliteEnemyStackChance: {
+			Label: Elite Enemy Stack Chance
+			Tooltip: ""
+		}
+
+		GravFlipDuration: {
+			Label: Grav Flip Duration
+			Tooltip: ""
+		}
+
+		ScreenFadeDurationSeconds: {
+			Label: Screen Fade Duration Seconds
+			Tooltip: ""
+		}
+
+		ScreenFadeCDSeconds: {
+			Label: Screen Fade C D Seconds
+			Tooltip: ""
+		}
+
+		LoseMoneyAmountChance: {
+			Label: Lose Money Amount Chance
+			Tooltip: ""
+		}
+
+		BillionareMaxDropAmount: {
+			Label: Billionare Max Drop Amount
+			Tooltip: ""
+		}
+	}
+
+	CAModConfigClient: {
+		PauseWhenSelecting: {
+			Tooltip:
+				'''
+				Pauses the game whilst selecting buffs and debuffs
+				Singleplayer only
+				'''
+			Label: Pause while selecting
+		}
+
+		DisplayName: Client Config
+	}
+}
+
+Buffs: {
+	IfritsWrath: {
+		Description: Mods.CursedAscension.Buffs.IfritsWrath.Description
+		DisplayName: Ifrits Wrath
+	}
+
+	CurseOfShiva: {
+		Description: Reduces movement speed by {0}%.
+		DisplayName: Curse Of Shiva
+	}
+
+	BurningRage: {
+		Description: Enraged enemies burn you dealing {0} dps.
+		DisplayName: Burning Rage
+	}
+}
+
+Keybinds: {
+	"Heal ability.DisplayName": Heal ability
+	Teleport.DisplayName: Teleport
+	GravityControl.DisplayName: Gravity Control
+}
+
+KeybindPlayer: {
+	HealKeybind: Mods.CursedAscension.KeybindPlayer.HealKeybind
+	TeleportKeybind: Mods.CursedAscension.KeybindPlayer.TeleportKeybind
+}
