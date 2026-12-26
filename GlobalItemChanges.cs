@@ -1,6 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
+using Terraria.ID;
 using Terraria.ModLoader;
 namespace CursedAscension;
 
@@ -10,7 +11,7 @@ public class GlobalItemChanges : GlobalItem
     {
         if (item.createTile == -1 && item.createWall == -1)
         {
-            if (CursedAscensionSystem.WorldEffects.ContainsKey(RogueLikeEffectType.InfiniteConsumables))
+            if (player.HasEffect(RogueLikeEffectType.InfiniteConsumables))
             {
                 return false;
             }
@@ -18,11 +19,28 @@ public class GlobalItemChanges : GlobalItem
         return base.ConsumeItem(item, player);
     }
 
-    //TODO only works on single player atm, needs to work in multiplayer eventually,
-    //Probably needs different method this is client only, or send mod message?
+    public override bool ReforgePrice(Item item, ref int reforgePrice, ref bool canApplyDiscount)
+    {
+        if (Main.LocalPlayer.HasEffect(RogueLikeEffectType.GoblinArmyReward))
+        {
+            reforgePrice = (int)(reforgePrice * (1f - CAConfigData.ReforgeDiscount));
+        }
+        return true;
+    }
+
+    static bool IsBar(Item item, Recipe recipe)
+    {
+        bool isBarTile = item.createTile == TileID.MetalBars || (item.type >= ItemID.Count && item.createTile != -1 && Main.tileSolidTop[item.createTile]);
+        return isBarTile && recipe.requiredItem.Exists(material => material.createTile != -1 && TileID.Sets.Ore[material.createTile]);
+    }
+
     public override void OnCreated(Item item, ItemCreationContext context)
     {
-        if (CursedAscensionSystem.WorldEffects.TryGetValue(RogueLikeEffectType.ExtraCraft, out WorldEffect extraCraft))
+        if (context is RecipeItemCreationContext smelting && IsBar(item, smelting.Recipe) && CursedAscensionSystem.WorldEffects.ContainsKey(RogueLikeEffectType.DoubleBars))
+        {
+            item.stack *= 2;
+        }
+        if (Main.LocalPlayer.TryGetEffect(RogueLikeEffectType.ExtraCraft, out WorldEffect extraCraft))
         {
             if (context is RecipeItemCreationContext creationContext)
             {
@@ -34,7 +52,7 @@ public class GlobalItemChanges : GlobalItem
                     }
                     else
                     {
-                        Item.NewItem(item.GetSource_FromThis(),Main.LocalPlayer.getRect(),item,false,true);
+                        Main.LocalPlayer.QuickSpawnItem(item.GetSource_FromThis(), item);
                     }
 
 

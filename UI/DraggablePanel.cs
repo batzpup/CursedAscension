@@ -11,11 +11,12 @@ public class DraggableUIPanel : UIPanel
 {
     public bool Disabled { get; private set; } = false;
     Vector2 offset;
-    bool dragging;
+    protected bool IsDragging { get; private set; }
 
     public void Disable()
     {
         Disabled = true;
+        IsDragging = false;
         IgnoresMouseInteraction = true;
     }
 
@@ -27,8 +28,14 @@ public class DraggableUIPanel : UIPanel
 
     public void Toggle()
     {
-        Disabled = !Disabled;
-        IgnoresMouseInteraction = !IgnoresMouseInteraction;
+        if (Disabled)
+        {
+            Enable();
+        }
+        else
+        {
+            Disable();
+        }
     }
 
 
@@ -40,7 +47,8 @@ public class DraggableUIPanel : UIPanel
         }
         base.LeftMouseDown(evt);
 
-        if (ContainsPoint(evt.MousePosition))
+        // Clicks bubble up from children, dragging the scrollbar shouldn't move the panel
+        if (evt.Target is not UIScrollbar && ContainsPoint(evt.MousePosition))
         {
             DragStart(evt);
         }
@@ -53,10 +61,7 @@ public class DraggableUIPanel : UIPanel
             return;
         }
         base.LeftMouseUp(evt);
-        if (ContainsPoint(evt.MousePosition))
-        {
-            DragEnd(evt);
-        }
+        IsDragging = false;
     }
 
     void DragStart(UIMouseEvent evt)
@@ -68,21 +73,7 @@ public class DraggableUIPanel : UIPanel
         float clampedY = Math.Clamp(offset.Y, 0, Main.screenHeight);
         offset.X = clampedX;
         offset.Y = clampedY;
-        dragging = true;
-    }
-
-    void DragEnd(UIMouseEvent evt)
-    {
-
-        Vector2 endMousePosition = evt.MousePosition;
-        float clampedX = Math.Clamp(endMousePosition.X, 0, Main.screenWidth);
-        float clampedY = Math.Clamp(endMousePosition.Y, 0, Main.screenHeight);
-        dragging = false;
-
-        Left.Set(clampedX - offset.X, 0f);
-        Top.Set(clampedY - offset.Y, 0f);
-
-        Recalculate();
+        IsDragging = true;
     }
 
     public override void Update(GameTime gameTime)
@@ -98,25 +89,33 @@ public class DraggableUIPanel : UIPanel
             Main.LocalPlayer.mouseInterface = true;
         }
 
-        if (dragging)
+        if (IsDragging)
         {
-            float clampedX = Utils.Clamp(Main.mouseX, 0, Main.screenWidth - Width.Pixels);
-            float clampedY = Utils.Clamp(Main.mouseY, 0, Main.screenHeight - Height.Pixels);
-
-            Left.Set(clampedX - offset.X, 0f);
-            Top.Set(clampedY - offset.Y, 0f);
-            Recalculate();
+            MoveTo(Main.MouseScreen - offset);
         }
-
-        var parentSpace = Parent.GetDimensions().ToRectangle();
-        if (!GetDimensions().ToRectangle().Intersects(parentSpace))
+        else
         {
-            Left.Pixels = Utils.Clamp(Left.Pixels, 0, parentSpace.Right - Width.Pixels);
-            Top.Pixels = Utils.Clamp(Top.Pixels, 0, parentSpace.Bottom - Height.Pixels);
-            Recalculate();
+            MoveTo(GetDimensions().Position());
         }
     }
 
+
+    // Moves the panel while keeping all of it on screen
+    protected void MoveTo(Vector2 position)
+    {
+        CalculatedStyle parent = Parent.GetDimensions();
+        CalculatedStyle panel = GetDimensions();
+        float x = Math.Clamp(position.X, 0, Math.Max(0, parent.Width - panel.Width));
+        float y = Math.Clamp(position.Y, 0, Math.Max(0, parent.Height - panel.Height));
+        float floatTolerance = 0.5f;
+        if (Math.Abs(x - panel.X) < floatTolerance && Math.Abs(y - panel.Y) < floatTolerance)
+        {
+            return;
+        }
+        Left.Set(x, 0f);
+        Top.Set(y, 0f);
+        Recalculate();
+    }
 
     public override void Draw(SpriteBatch spriteBatch)
     {

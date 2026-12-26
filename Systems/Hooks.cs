@@ -18,15 +18,17 @@ public class Hooks : ModSystem
         Terraria.On_Main.CanPauseGame += OnMainOnCanPauseGame;
         On_ShopHelper.GetShoppingSettings += OnShopSettings;
         On_Player.UpdateManaRegen += onUpdateManaRegen;
+        On_WorldGen.ReplaceTile += OnReplaceTile;
        
         
         ShoppingSettings OnShopSettings(On_ShopHelper.orig_GetShoppingSettings orig, ShopHelper self, Player player, NPC npc)
         {
             ShoppingSettings settings = orig(self, player, npc);
 
-            if (CursedAscensionSystem.WorldEffects.ContainsKey(RogueLikeEffectType.CheaperShops))
+            settings.PriceAdjustment += CAConfigData.BadReputationAmount * player.GetStacks(RogueLikeEffectType.BadReputation);
+            if (player.TryGetEffect(RogueLikeEffectType.CheaperShops, out WorldEffect cheaperShops))
             {
-                float amount = CAConfigData.CheaperShopsAmount * CursedAscensionSystem.WorldEffects[RogueLikeEffectType.CheaperShops].Count;
+                float amount = CAConfigData.CheaperShopsAmount * cheaperShops.Count;
                 settings.PriceAdjustment -= amount;
                 settings.PriceAdjustment = Math.Max(settings.PriceAdjustment, 0);
             }
@@ -34,36 +36,30 @@ public class Hooks : ModSystem
         }
     }
 
-
-    //TODO review formula
     void onUpdateManaRegen(On_Player.orig_UpdateManaRegen orig, Player self)
     {
-        orig(self);
-        if (!CursedAscensionSystem.WorldEffects.ContainsKey(RogueLikeEffectType.AlwaysRegenMana))
-            return;
-        if (self.manaRegenDelay > 0)
+        if (!self.HasEffect(RogueLikeEffectType.AlwaysRegenMana))
         {
-            self.manaRegenDelay = 0;
-            float fullRegenEstimate = self.statManaMax2 / 3f + 1f + self.manaRegenBonus;
-            const float fraction = 0.25f;
-            int add = (int)Math.Floor(fullRegenEstimate * fraction);
-
-            if (add < 1)
-            {
-                add = 1;
-            }
-            self.manaRegenCount += add;
-            while (self.manaRegenCount >= 1200)
-            {
-                self.manaRegenCount -= 1200;
-                if (self.statMana < self.statManaMax2)
-                {
-                    self.statMana++;
-                }
-            }
+            orig(self);
+            return;
+        }
+        self.manaRegenDelay = 0;
+        orig(self);
+        if (self.ItemAnimationActive && self.HeldItem.mana > 0)
+        {
+            self.manaRegenCount -= (int)(self.manaRegen * (1f - CAConfigData.CastingManaRegenAmount));
         }
     }
 
+    bool OnReplaceTile(On_WorldGen.orig_ReplaceTile orig, int x, int y, ushort targetType, int targetStyle)
+    {
+        bool isReplaced = orig(x, y, targetType, targetStyle);
+        if (isReplaced)
+        {
+            PlacedTiles.Add(x, y);
+        }
+        return isReplaced;
+    }
 
     bool OnMainOnCanPauseGame(On_Main.orig_CanPauseGame orig)
     {
@@ -79,7 +75,7 @@ public class Hooks : ModSystem
 
     void OnPlayerBuffAdded(On_Player.orig_AddBuff orig, Player self, int type, int timeToAdd, bool quiet, bool foodHack)
     {
-        if (CursedAscensionSystem.WorldEffects.TryGetValue(RogueLikeEffectType.LongerBuffs, out WorldEffect longerBuffs))
+        if (!Main.debuff[type] && self.TryGetEffect(RogueLikeEffectType.LongerBuffs, out WorldEffect longerBuffs))
         {
             float multiplier = 1f + (longerBuffs.Count * CAConfigData.ExtraBuffDurationAmount);
             timeToAdd = (int)(timeToAdd * multiplier);

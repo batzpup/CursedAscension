@@ -10,6 +10,14 @@ public class GlobalNpcMisc : GlobalNPC
 
     public override void OnKill(NPC npc)
     {
+        if (npc.boss && !BossInfo.HasOtherParts(npc))
+        {
+            ModContent.GetInstance<CursedAscensionSystem>().OnBossKilled(npc);
+        }
+        if (npc.AnyInteractions() && !npc.SpawnedFromStatue)
+        {
+            ModContent.GetInstance<SideObjectiveSystem>().AddProgress<KillObjective>(KillObjective.GetBannerMob(npc));
+        }
         if (CursedAscensionSystem.WorldEffects.ContainsKey(RogueLikeEffectType.HardmodeEnemies))
         {
             if (Main.rand.NextFloat() < CAConfigData.HardmodeEnemyChance)
@@ -26,9 +34,10 @@ public class GlobalNpcMisc : GlobalNPC
     {
         if (CursedAscensionSystem.WorldEffects.ContainsKey(RogueLikeEffectType.Swarm))
         {
-            if (!npc.friendly && !npc.boss)
+            if (!npc.friendly && !npc.boss && !npc.CountsAsACritter)
             {
-                if (!(source is DuplicateSource))
+                // Only natural spawns, this skips our own duplicates as well as worm segments and boss parts
+                if (source is not EntitySource_SpawnNPC)
                 {
                     return;
                 }
@@ -37,8 +46,8 @@ public class GlobalNpcMisc : GlobalNPC
                     float randomX = Main.rand.NextFloat(-9, 10);
                     NPC.NewNPC(
                         new DuplicateSource(source),
-                        (int)(npc.position.X + randomX),
-                        (int)npc.position.Y,
+                        (int)(npc.Center.X + randomX),
+                        (int)npc.Bottom.Y,
                         npc.type
                     );
                 }

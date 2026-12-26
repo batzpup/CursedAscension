@@ -1,4 +1,5 @@
-﻿using Terraria;
+﻿using System;
+using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -20,6 +21,10 @@ public class GlobalNpcStatChanges : GlobalNPC
                 {
                     entity.value *= 1 + (extraCoins.Count * CAConfigData.ExtraCoinPercentAmount);
                 }
+                if (CursedAscensionSystem.WorldEffects.ContainsKey(RogueLikeEffectType.PirateReward))
+                {
+                    entity.value *= 1f + CAConfigData.PlunderCoinIncrease;
+                }
                 //Order of this to be determined
                 if (CursedAscensionSystem.WorldEffects.ContainsKey(RogueLikeEffectType.BillionaireEnemies))
                 {
@@ -32,7 +37,8 @@ public class GlobalNpcStatChanges : GlobalNPC
                 {
                     if (hasIncreasedHp)
                     {
-                        entity.lifeMax += CAConfigData.FlatHealthAmount * CursedAscensionSystem.WorldEffects[RogueLikeEffectType.IncreaseEnemyHp].Count;
+                        //Bosses get half the increase
+                        entity.lifeMax += (int)(entity.lifeMax * (CAConfigData.BulkUpHpIncrease / 2f * CursedAscensionSystem.WorldEffects[RogueLikeEffectType.IncreaseEnemyHp].Count));
                     }
                 }
                 else
@@ -50,6 +56,26 @@ public class GlobalNpcStatChanges : GlobalNPC
             }
 
         }
+    }
+
+    public override void ModifyIncomingHit(NPC npc, ref NPC.HitModifiers modifiers)
+    {
+        if (npc.friendly)
+        {
+            return;
+        }
+        modifiers.Defense.Flat += CAConfigData.HardenedAmount * PlayerEffects.GetWorldStacks(RogueLikeEffectType.Hardened);
+        if (Enemies.IsBoss(npc))
+        {
+            modifiers.FinalDamage *= MathF.Pow(1f - CAConfigData.BossPrideAmount, PlayerEffects.GetWorldStacks(RogueLikeEffectType.BossPride));
+        }
+    }
+
+    public override void EditSpawnRate(Player player, ref int spawnRate, ref int maxSpawns)
+    {
+        float multiplier = 1f + CAConfigData.CrowdedAmount * PlayerEffects.GetWorldStacks(RogueLikeEffectType.Crowded);
+        spawnRate = Math.Max((int)(spawnRate / multiplier), 1);
+        maxSpawns = (int)MathF.Ceiling(maxSpawns * multiplier);
     }
 
     public override void BuffTownNPC(ref float damageMult, ref int defense)

@@ -8,8 +8,8 @@ namespace CursedAscension;
 
 public class UiButton : UITextPanel<string>
 {
-    readonly Color normalColor = Color.CornflowerBlue;
-    readonly Color hoverColor = Color.LightGreen;
+    public Color NormalColor = Color.CornflowerBlue;
+    public Color HoverColor = Color.LightGreen;
 
     public bool Disabled = false;
 
@@ -44,14 +44,13 @@ public class UiButton : UITextPanel<string>
 
     protected override void DrawSelf(SpriteBatch spriteBatch)
     {
-        base.DrawSelf(spriteBatch);
-        BackgroundColor = normalColor;
-        if (ContainsPoint(Main.MouseScreen))
+        BackgroundColor = NormalColor;
+        if (!IgnoresMouseInteraction && ContainsPoint(Main.MouseScreen))
         {
-            BackgroundColor = hoverColor;
+            BackgroundColor = HoverColor;
             Main.LocalPlayer.mouseInterface = true;
         }
-
+        base.DrawSelf(spriteBatch);
     }
 
 

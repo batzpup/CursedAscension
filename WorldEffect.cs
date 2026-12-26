@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using Terraria;
+using Terraria.Utilities;
 namespace CursedAscension;
 
 public enum RogueLikeEffectType : byte
@@ -24,6 +25,13 @@ public enum RogueLikeEffectType : byte
     FasterPlacing, //  
     FishingPower, // Go fish
     MoreLures, // Mo lures ' mo fish
+    LongArms,
+    HighVelocity,
+    ThriftyCaster,
+    LongWhip,
+    KeenEye,
+    TurtleShell,
+    SharpEdges,
 
     //Uncommon
     FlammableMobs, // Ifrit's wrath
@@ -34,8 +42,11 @@ public enum RogueLikeEffectType : byte
     Endurance, //  Iron will??
     Movespeed, //  light steps/ quick feet, 
     RicherEnemies, // Landlords,barons ... someone rich
-    LongerBuffs, // Slow metabolism 
-
+    LongerBuffs, // Slow metabolism
+    Frenzy,
+    RapidFire,
+    QuickCast,
+    FocusFire,
 
     //Rare
     InstaKill, // Lethal strike
@@ -48,6 +59,11 @@ public enum RogueLikeEffectType : byte
     DamageBoostAll, // All rounder
     ExtraChoice, // Analysis Paralysis
     GroundMount, // Gain  random non flying mount
+    Bloodthirst,
+    Sharpshooter,
+    ArcaneStockpile,
+    Fortify,
+    BrutalCrits,
 
     //Epic
     SlowEnemiesOnHit, // Curse of Shiva
@@ -55,12 +71,17 @@ public enum RogueLikeEffectType : byte
     Swarm, // swarming evil
     DoubleJumpAndFall, // The greater fall
     ThreeCommons, // Blessings of the meek
-    DoubleOres, // Natures bounty
+    DoubleBars, // Natures bounty
     OopsAllLegendaries, // OopsAllLegendaries
     SharedHealth, // All for one
     AlwaysRegenMana, // Spellslinger
     ConvertDeadEnemies, // Shadow Monarch
     FlyingMount, // Gain random flying mount
+    Executioner,
+    Ricochet,
+    ChainSpark,
+    PackTactics,
+    EchoStrike,
 
     //Legendary
     GodNpcs,
@@ -74,28 +95,31 @@ public enum RogueLikeEffectType : byte
     SecondLife, // Only a dream (once a day)
     InfiniteConsumables, //
     DoubleSummonCount, // Demon lord?
+    Overkill,
+    BossHunter,
 
     //Boss Specific
     //Real bosses
     FriendlySlimes, // Usurper
-    EyeReward, // Crazed Frenzy
+    EyeReward,
     EaterReward, //
-    BrainReward, //
+    BrainReward,
     BeeReward,
-    SkeletronReward, //
-    DeerReward, //
+    SkeletronReward,
+    DeerReward,
     WOFReward, //
 
     // --- Hardmode---
     QueenSlimeReward,
-    TwinsRewards, // Shoot double projectiles? Twinshot?
-    DestroyerReward, //Laser drone pet?
+    TwinsRewards,
+    DestroyerReward,
     SkeletronPrimeReward,
-    PlaneterraReward, //Fast Chlorophite?
-    GolemReward, // Custom item for eclipse?
-    DukeFishronReward, //Permanently wet?
-    EmpressReward, //Infinite flight
-    LunaticReward, //Ethereal Dragon pet
+    PlaneterraReward,
+    GolemReward,
+    DukeFishronReward,
+    EmpressReward,
+    EmpressNightReward,
+    LunaticReward,
     SolPillarReward,
     NPillarReward,
     VPillarReward,
@@ -103,17 +127,13 @@ public enum RogueLikeEffectType : byte
     MoonLordReward, // 
 
 
-    //MiniBosses might be culled
-    DarkMageReward,
-    OgreReward,
-    BetsyReward,
-    DutchmanReward,
-    MourningWoodReward,
-    PumpkingReward,
-    EverscreamReward,
-    SantaReward,
-    IceQueenReward,
-    SaucerReward,
+    //Events
+    GoblinArmyReward,
+    OldOnesArmyReward,
+    PirateReward,
+    PumpkinMoonReward,
+    FrostMoonReward,
+    MartianReward,
 
     //Curse
     InfiniteEnemyPierce, // Artemis' fury
@@ -132,6 +152,18 @@ public enum RogueLikeEffectType : byte
     ScreenFade, // Exhaustion
     LoseMoneyOnHit, //loose pockets
     StopMinimapDiscovery, // Blackout
+    Frail,
+    RustyArmor,
+    HeavyBoots,
+    Blunted,
+    BadMedicine,
+    BadReputation,
+    CrackedGuard,
+    Jinxed,
+    SharpClaws,
+    Crowded,
+    Hardened,
+    BossPride,
 
     //Other
     Debug,
@@ -148,29 +180,42 @@ public enum EffectRarity : byte
     Boss,
     Debug,
     Debuff,
+    Plague, // Worse than a normal curse, but the next curse is skipped
+}
+
+public enum EffectScope : byte
+{
+    Personal,
+    World,
 }
 
 public class EffectDefinition
 {
+    public const int InfiniteStacks = int.MaxValue;
+
     public RogueLikeEffectType EffectType;
     public RewardType RewardType;
+    public EffectScope Scope;
     public EffectRarity Rarity;
-    public bool IsUnique = false;
-    public bool IsConsumed = false;
+    public int MaxStacks;
 
-    public EffectDefinition(RogueLikeEffectType effectTypeType, RewardType rewardType, bool isUnique, EffectRarity rarity = EffectRarity.Debug)
+    public EffectDefinition(RogueLikeEffectType effectTypeType, RewardType rewardType, EffectScope scope, EffectRarity rarity = EffectRarity.Debug, int maxStacks = InfiniteStacks)
     {
         EffectType = effectTypeType;
         RewardType = rewardType;
+        Scope = scope;
         Rarity = rarity;
-        IsUnique = isUnique;
+        MaxStacks = maxStacks;
     }
+
+    public string GetStackText(int count) => MaxStacks == InfiniteStacks ? null : $"{count}/{MaxStacks}";
 }
 
 public class WorldEffect
 {
     public readonly EffectDefinition Effect;
     public int Count;
+    public bool IsMaxed => Count >= Effect.MaxStacks;
 
     public WorldEffect(EffectDefinition definition, int count = 1)
     {
@@ -184,7 +229,7 @@ public class WorldEffect
         sb.AppendLine($"Type: {Effect.EffectType}");
         sb.AppendLine($"Is buff: {Effect.RewardType}");
         sb.AppendLine($"Rarity: {Effect.Rarity}");
-        sb.AppendLine($"Is unique: {Effect.IsUnique}");
+        sb.AppendLine($"Max stacks: {Effect.MaxStacks}");
         sb.AppendLine($"Stacks: {Count}");
         return sb.ToString();
     }
@@ -207,150 +252,180 @@ public static class EffectLibrary
 
     #region Common
 
-    public static readonly EffectDefinition BonusFlatHealth = new(RogueLikeEffectType.BonusFlatHealth, RewardType.Talent, false, EffectRarity.Common);
-    public static readonly EffectDefinition ExtraLuck = new(RogueLikeEffectType.ExtraLuck, RewardType.Talent, false, EffectRarity.Common);
-    public static readonly EffectDefinition CheaperShops = new(RogueLikeEffectType.CheaperShops, RewardType.Talent, false, EffectRarity.Common);
-    public static readonly EffectDefinition HealthRegen = new(RogueLikeEffectType.HealthRegen, RewardType.Talent, false, EffectRarity.Common);
-    public static readonly EffectDefinition ManaRegen = new(RogueLikeEffectType.ManaRegen, RewardType.Talent, true, EffectRarity.Common);
-    public static readonly EffectDefinition DamageBoostMelee = new(RogueLikeEffectType.DamageBoostMelee, RewardType.Talent, false, EffectRarity.Common);
-    public static readonly EffectDefinition DamageBoostRanged = new(RogueLikeEffectType.DamageBoostRanged, RewardType.Talent, false, EffectRarity.Common);
-    public static readonly EffectDefinition DamageBoostMagic = new(RogueLikeEffectType.DamageBoostMagic, RewardType.Talent, false, EffectRarity.Common);
-    public static readonly EffectDefinition DamageBoostSummon = new(RogueLikeEffectType.DamageBoostSummon, RewardType.Talent, false, EffectRarity.Common);
-    public static readonly EffectDefinition Knockback = new(RogueLikeEffectType.Knockback, RewardType.Talent, false, EffectRarity.Common);
-    public static readonly EffectDefinition FasterMining = new(RogueLikeEffectType.FasterMining, RewardType.Talent, false, EffectRarity.Common);
-    public static readonly EffectDefinition FasterPlacing = new(RogueLikeEffectType.FasterPlacing, RewardType.Talent, false, EffectRarity.Common);
-    public static readonly EffectDefinition FishingPower = new(RogueLikeEffectType.FishingPower, RewardType.Talent, false, EffectRarity.Common);
-    public static readonly EffectDefinition MoreLures = new(RogueLikeEffectType.MoreLures, RewardType.Talent, false, EffectRarity.Common);
+    public static readonly EffectDefinition BonusFlatHealth = new(RogueLikeEffectType.BonusFlatHealth, RewardType.Talent, EffectScope.Personal, EffectRarity.Common);
+    public static readonly EffectDefinition BonusFlatMana = new(RogueLikeEffectType.BonusFlatMana, RewardType.Talent, EffectScope.Personal, EffectRarity.Common);
+    public static readonly EffectDefinition ExtraLuck = new(RogueLikeEffectType.ExtraLuck, RewardType.Talent, EffectScope.Personal, EffectRarity.Common);
+    public static readonly EffectDefinition CheaperShops = new(RogueLikeEffectType.CheaperShops, RewardType.Talent, EffectScope.Personal, EffectRarity.Common, 20);
+    public static readonly EffectDefinition HealthRegen = new(RogueLikeEffectType.HealthRegen, RewardType.Talent, EffectScope.Personal, EffectRarity.Common);
+    public static readonly EffectDefinition ManaRegen = new(RogueLikeEffectType.ManaRegen, RewardType.Talent, EffectScope.Personal, EffectRarity.Common, 1);
+    public static readonly EffectDefinition DamageBoostMelee = new(RogueLikeEffectType.DamageBoostMelee, RewardType.Talent, EffectScope.Personal, EffectRarity.Common);
+    public static readonly EffectDefinition DamageBoostRanged = new(RogueLikeEffectType.DamageBoostRanged, RewardType.Talent, EffectScope.Personal, EffectRarity.Common);
+    public static readonly EffectDefinition DamageBoostMagic = new(RogueLikeEffectType.DamageBoostMagic, RewardType.Talent, EffectScope.Personal, EffectRarity.Common);
+    public static readonly EffectDefinition DamageBoostSummon = new(RogueLikeEffectType.DamageBoostSummon, RewardType.Talent, EffectScope.Personal, EffectRarity.Common);
+    public static readonly EffectDefinition Knockback = new(RogueLikeEffectType.Knockback, RewardType.Talent, EffectScope.Personal, EffectRarity.Common);
+    public static readonly EffectDefinition FasterMining = new(RogueLikeEffectType.FasterMining, RewardType.Talent, EffectScope.Personal, EffectRarity.Common);
+    public static readonly EffectDefinition FasterPlacing = new(RogueLikeEffectType.FasterPlacing, RewardType.Talent, EffectScope.Personal, EffectRarity.Common);
+    public static readonly EffectDefinition FishingPower = new(RogueLikeEffectType.FishingPower, RewardType.Talent, EffectScope.Personal, EffectRarity.Common);
+    public static readonly EffectDefinition MoreLures = new(RogueLikeEffectType.MoreLures, RewardType.Talent, EffectScope.Personal, EffectRarity.Common);
+    public static readonly EffectDefinition LongArms = new(RogueLikeEffectType.LongArms, RewardType.Talent, EffectScope.Personal, EffectRarity.Common);
+    public static readonly EffectDefinition HighVelocity = new(RogueLikeEffectType.HighVelocity, RewardType.Talent, EffectScope.Personal, EffectRarity.Common);
+    public static readonly EffectDefinition ThriftyCaster = new(RogueLikeEffectType.ThriftyCaster, RewardType.Talent, EffectScope.Personal, EffectRarity.Common);
+    public static readonly EffectDefinition LongWhip = new(RogueLikeEffectType.LongWhip, RewardType.Talent, EffectScope.Personal, EffectRarity.Common);
+    public static readonly EffectDefinition KeenEye = new(RogueLikeEffectType.KeenEye, RewardType.Talent, EffectScope.Personal, EffectRarity.Common);
+    public static readonly EffectDefinition TurtleShell = new(RogueLikeEffectType.TurtleShell, RewardType.Talent, EffectScope.Personal, EffectRarity.Common);
+    public static readonly EffectDefinition SharpEdges = new(RogueLikeEffectType.SharpEdges, RewardType.Talent, EffectScope.Personal, EffectRarity.Common);
 
     #endregion
 
     #region Uncommon
 
-    public static readonly EffectDefinition FlammableMobs = new(RogueLikeEffectType.FlammableMobs, RewardType.Talent, false, EffectRarity.Uncommon);
-    public static readonly EffectDefinition BonusPercentHealth = new(RogueLikeEffectType.BonusPercentHealth, RewardType.Talent, false, EffectRarity.Uncommon);
-    public static readonly EffectDefinition GuaranteeEpic = new(RogueLikeEffectType.GuaranteeEpic, RewardType.Talent, false, EffectRarity.Uncommon);
-    public static readonly EffectDefinition FasterSummons = new(RogueLikeEffectType.FasterSummons, RewardType.Talent, false, EffectRarity.Uncommon);
-    public static readonly EffectDefinition RandomPermBuff = new(RogueLikeEffectType.RandomPermBuff, RewardType.Talent, false, EffectRarity.Uncommon);
-    public static readonly EffectDefinition Endurance = new(RogueLikeEffectType.Endurance, RewardType.Talent, false, EffectRarity.Uncommon);
-    public static readonly EffectDefinition Movespeed = new(RogueLikeEffectType.Movespeed, RewardType.Talent, false, EffectRarity.Uncommon);
-    public static readonly EffectDefinition RicherEnemies = new(RogueLikeEffectType.RicherEnemies, RewardType.Talent, false, EffectRarity.Uncommon);
-    public static readonly EffectDefinition LongerBuffs = new(RogueLikeEffectType.LongerBuffs, RewardType.Talent, false, EffectRarity.Uncommon);
-    public static readonly EffectDefinition ExtraSummonSlot = new(RogueLikeEffectType.ExtraSummonSlot, RewardType.Talent, false, EffectRarity.Uncommon);
+    public static readonly EffectDefinition FlammableMobs = new(RogueLikeEffectType.FlammableMobs, RewardType.Talent, EffectScope.Personal, EffectRarity.Uncommon);
+    public static readonly EffectDefinition BonusPercentHealth = new(RogueLikeEffectType.BonusPercentHealth, RewardType.Talent, EffectScope.Personal, EffectRarity.Uncommon);
+    public static readonly EffectDefinition GuaranteeEpic = new(RogueLikeEffectType.GuaranteeEpic, RewardType.Talent, EffectScope.Personal, EffectRarity.Uncommon);
+    public static readonly EffectDefinition FasterSummons = new(RogueLikeEffectType.FasterSummons, RewardType.Talent, EffectScope.Personal, EffectRarity.Uncommon);
+    public static readonly EffectDefinition RandomPermBuff = new(RogueLikeEffectType.RandomPermBuff, RewardType.Talent, EffectScope.Personal, EffectRarity.Uncommon, RandomPicks.Buffs.Length);
+    public static readonly EffectDefinition Endurance = new(RogueLikeEffectType.Endurance, RewardType.Talent, EffectScope.Personal, EffectRarity.Uncommon);
+    public static readonly EffectDefinition Movespeed = new(RogueLikeEffectType.Movespeed, RewardType.Talent, EffectScope.Personal, EffectRarity.Uncommon);
+    public static readonly EffectDefinition RicherEnemies = new(RogueLikeEffectType.RicherEnemies, RewardType.Talent, EffectScope.World, EffectRarity.Uncommon);
+    public static readonly EffectDefinition LongerBuffs = new(RogueLikeEffectType.LongerBuffs, RewardType.Talent, EffectScope.Personal, EffectRarity.Uncommon);
+    public static readonly EffectDefinition ExtraSummonSlot = new(RogueLikeEffectType.ExtraSummonSlot, RewardType.Talent, EffectScope.Personal, EffectRarity.Uncommon);
+    public static readonly EffectDefinition Frenzy = new(RogueLikeEffectType.Frenzy, RewardType.Talent, EffectScope.Personal, EffectRarity.Uncommon);
+    public static readonly EffectDefinition RapidFire = new(RogueLikeEffectType.RapidFire, RewardType.Talent, EffectScope.Personal, EffectRarity.Uncommon);
+    public static readonly EffectDefinition QuickCast = new(RogueLikeEffectType.QuickCast, RewardType.Talent, EffectScope.Personal, EffectRarity.Uncommon);
+    public static readonly EffectDefinition FocusFire = new(RogueLikeEffectType.FocusFire, RewardType.Talent, EffectScope.Personal, EffectRarity.Uncommon);
 
     #endregion
 
     #region Rare
 
-    public static readonly EffectDefinition InstaKill = new(RogueLikeEffectType.InstaKill, RewardType.Talent, false, EffectRarity.Rare);
-    public static readonly EffectDefinition ExtraRerolls = new(RogueLikeEffectType.ExtraRerolls, RewardType.Talent, false, EffectRarity.Rare);
-    public static readonly EffectDefinition GainMoney = new(RogueLikeEffectType.GainMoney, RewardType.Talent, false, EffectRarity.Rare);
-    public static readonly EffectDefinition ExtraCraft = new(RogueLikeEffectType.ExtraCraft, RewardType.Talent, false, EffectRarity.Rare);
-    public static readonly EffectDefinition FreeLightPet = new(RogueLikeEffectType.FreeLightPet, RewardType.Talent, true, EffectRarity.Rare);
-    public static readonly EffectDefinition TurretPet = new(RogueLikeEffectType.TurretPet, RewardType.Talent, true, EffectRarity.Rare);
-    public static readonly EffectDefinition HealAbility = new(RogueLikeEffectType.HealAbility, RewardType.Talent, true, EffectRarity.Rare);
-    public static readonly EffectDefinition DamageBoostAll = new(RogueLikeEffectType.DamageBoostAll, RewardType.Talent, false, EffectRarity.Rare);
-    public static readonly EffectDefinition ExtraChoice = new(RogueLikeEffectType.ExtraChoice, RewardType.Talent, true, EffectRarity.Rare);
-    public static readonly EffectDefinition GroundMount = new(RogueLikeEffectType.GroundMount, RewardType.Talent, true, EffectRarity.Rare);
+    public static readonly EffectDefinition InstaKill = new(RogueLikeEffectType.InstaKill, RewardType.Talent, EffectScope.Personal, EffectRarity.Rare);
+    public static readonly EffectDefinition ExtraRerolls = new(RogueLikeEffectType.ExtraRerolls, RewardType.Talent, EffectScope.Personal, EffectRarity.Rare);
+    public static readonly EffectDefinition GainMoney = new(RogueLikeEffectType.GainMoney, RewardType.Talent, EffectScope.Personal, EffectRarity.Rare);
+    public static readonly EffectDefinition ExtraCraft = new(RogueLikeEffectType.ExtraCraft, RewardType.Talent, EffectScope.Personal, EffectRarity.Rare);
+    public static readonly EffectDefinition FreeLightPet = new(RogueLikeEffectType.FreeLightPet, RewardType.Talent, EffectScope.Personal, EffectRarity.Rare, 1);
+    public static readonly EffectDefinition TurretPet = new(RogueLikeEffectType.TurretPet, RewardType.Talent, EffectScope.Personal, EffectRarity.Rare, 1);
+    public static readonly EffectDefinition HealAbility = new(RogueLikeEffectType.HealAbility, RewardType.Talent, EffectScope.Personal, EffectRarity.Rare, 1);
+    public static readonly EffectDefinition DamageBoostAll = new(RogueLikeEffectType.DamageBoostAll, RewardType.Talent, EffectScope.Personal, EffectRarity.Rare);
+    public static readonly EffectDefinition ExtraChoice = new(RogueLikeEffectType.ExtraChoice, RewardType.Talent, EffectScope.Personal, EffectRarity.Rare, 1);
+    public static readonly EffectDefinition GroundMount = new(RogueLikeEffectType.GroundMount, RewardType.Talent, EffectScope.Personal, EffectRarity.Rare, 1);
+    public static readonly EffectDefinition Bloodthirst = new(RogueLikeEffectType.Bloodthirst, RewardType.Talent, EffectScope.Personal, EffectRarity.Rare);
+    public static readonly EffectDefinition Sharpshooter = new(RogueLikeEffectType.Sharpshooter, RewardType.Talent, EffectScope.Personal, EffectRarity.Rare);
+    public static readonly EffectDefinition ArcaneStockpile = new(RogueLikeEffectType.ArcaneStockpile, RewardType.Talent, EffectScope.Personal, EffectRarity.Rare);
+    public static readonly EffectDefinition Fortify = new(RogueLikeEffectType.Fortify, RewardType.Talent, EffectScope.Personal, EffectRarity.Rare);
+    public static readonly EffectDefinition BrutalCrits = new(RogueLikeEffectType.BrutalCrits, RewardType.Talent, EffectScope.Personal, EffectRarity.Rare);
 
     #endregion
 
     #region Epic
 
-    public static readonly EffectDefinition SlowEnemiesOnHit = new(RogueLikeEffectType.SlowEnemiesOnHit, RewardType.Talent, true, EffectRarity.Epic);
-    public static readonly EffectDefinition GlassPlayer = new(RogueLikeEffectType.GlassPlayer, RewardType.Talent, true, EffectRarity.Epic);
-    public static readonly EffectDefinition DoubleSpawnHalfHp = new(RogueLikeEffectType.Swarm, RewardType.Talent, true, EffectRarity.Epic);
-    public static readonly EffectDefinition DoubleJumpAndFall = new(RogueLikeEffectType.DoubleJumpAndFall, RewardType.Talent, true, EffectRarity.Epic);
-    public static readonly EffectDefinition ThreeCommons = new(RogueLikeEffectType.ThreeCommons, RewardType.Talent, true, EffectRarity.Epic);
-    public static readonly EffectDefinition DoubleOres = new(RogueLikeEffectType.DoubleOres, RewardType.Talent, true, EffectRarity.Epic);
-    public static readonly EffectDefinition OopsAllLegendaries = new(RogueLikeEffectType.OopsAllLegendaries, RewardType.Talent, true, EffectRarity.Epic);
-    public static readonly EffectDefinition SharedHealth = new(RogueLikeEffectType.SharedHealth, RewardType.Talent, true, EffectRarity.Epic);
-    public static readonly EffectDefinition AlwaysRegenMana = new(RogueLikeEffectType.AlwaysRegenMana, RewardType.Talent, true, EffectRarity.Epic);
-    public static readonly EffectDefinition ConvertDeadEnemies = new(RogueLikeEffectType.ConvertDeadEnemies, RewardType.Talent, true, EffectRarity.Epic);
-    public static readonly EffectDefinition FlyingMount = new(RogueLikeEffectType.FlyingMount, RewardType.Talent, true, EffectRarity.Epic);
+    public static readonly EffectDefinition SlowEnemiesOnHit = new(RogueLikeEffectType.SlowEnemiesOnHit, RewardType.Talent, EffectScope.Personal, EffectRarity.Epic, 1);
+    public static readonly EffectDefinition GlassPlayer = new(RogueLikeEffectType.GlassPlayer, RewardType.Talent, EffectScope.Personal, EffectRarity.Epic, 1);
+    public static readonly EffectDefinition DoubleSpawnHalfHp = new(RogueLikeEffectType.Swarm, RewardType.Talent, EffectScope.World, EffectRarity.Epic, 1);
+    public static readonly EffectDefinition DoubleJumpAndFall = new(RogueLikeEffectType.DoubleJumpAndFall, RewardType.Talent, EffectScope.Personal, EffectRarity.Epic, 1);
+    public static readonly EffectDefinition ThreeCommons = new(RogueLikeEffectType.ThreeCommons, RewardType.Talent, EffectScope.Personal, EffectRarity.Epic);
+    public static readonly EffectDefinition DoubleOres = new(RogueLikeEffectType.DoubleBars, RewardType.Talent, EffectScope.World, EffectRarity.Epic, 1);
+    public static readonly EffectDefinition OopsAllLegendaries = new(RogueLikeEffectType.OopsAllLegendaries, RewardType.Talent, EffectScope.Personal, EffectRarity.Epic);
+    public static readonly EffectDefinition SharedHealth = new(RogueLikeEffectType.SharedHealth, RewardType.Talent, EffectScope.World, EffectRarity.Epic, 1);
+    public static readonly EffectDefinition AlwaysRegenMana = new(RogueLikeEffectType.AlwaysRegenMana, RewardType.Talent, EffectScope.Personal, EffectRarity.Epic, 1);
+    public static readonly EffectDefinition ConvertDeadEnemies = new(RogueLikeEffectType.ConvertDeadEnemies, RewardType.Talent, EffectScope.Personal, EffectRarity.Epic, 1);
+    public static readonly EffectDefinition FlyingMount = new(RogueLikeEffectType.FlyingMount, RewardType.Talent, EffectScope.Personal, EffectRarity.Epic, 1);
+    public static readonly EffectDefinition Executioner = new(RogueLikeEffectType.Executioner, RewardType.Talent, EffectScope.Personal, EffectRarity.Epic);
+    public static readonly EffectDefinition Ricochet = new(RogueLikeEffectType.Ricochet, RewardType.Talent, EffectScope.Personal, EffectRarity.Epic);
+    public static readonly EffectDefinition ChainSpark = new(RogueLikeEffectType.ChainSpark, RewardType.Talent, EffectScope.Personal, EffectRarity.Epic);
+    public static readonly EffectDefinition PackTactics = new(RogueLikeEffectType.PackTactics, RewardType.Talent, EffectScope.Personal, EffectRarity.Epic);
+    public static readonly EffectDefinition EchoStrike = new(RogueLikeEffectType.EchoStrike, RewardType.Talent, EffectScope.Personal, EffectRarity.Epic);
 
     #endregion
 
     #region Legendary
 
-    public static readonly EffectDefinition GodNpcs = new(RogueLikeEffectType.GodNpcs, RewardType.Talent, true, EffectRarity.Legendary);
-    public static readonly EffectDefinition GravityControl = new(RogueLikeEffectType.GravityControl, RewardType.Talent, true, EffectRarity.Legendary);
-    public static readonly EffectDefinition InfiniteAmmo = new(RogueLikeEffectType.InfiniteAmmo, RewardType.Talent, true, EffectRarity.Legendary);
-    public static readonly EffectDefinition InfinitePierce = new(RogueLikeEffectType.InfinitePierce, RewardType.Talent, true, EffectRarity.Legendary);
-    public static readonly EffectDefinition RandomOfEachNonlegendary = new(RogueLikeEffectType.RandomOfEachNonlegendary, RewardType.Talent, true, EffectRarity.Legendary);
-    public static readonly EffectDefinition Teleport = new(RogueLikeEffectType.Teleport, RewardType.Talent, true, EffectRarity.Legendary);
-    public static readonly EffectDefinition DoubleLifeAndRegen = new(RogueLikeEffectType.DoubleLifeAndRegen, RewardType.Talent, true, EffectRarity.Legendary);
-    public static readonly EffectDefinition BillionaireEnemies = new(RogueLikeEffectType.BillionaireEnemies, RewardType.Talent, true, EffectRarity.Legendary);
-    public static readonly EffectDefinition SecondLife = new(RogueLikeEffectType.SecondLife, RewardType.Talent, true, EffectRarity.Legendary);
-    public static readonly EffectDefinition InfiniteConsumables = new(RogueLikeEffectType.InfiniteConsumables, RewardType.Talent, true, EffectRarity.Legendary);
-    public static readonly EffectDefinition DoubleSummoner = new(RogueLikeEffectType.DoubleSummonCount, RewardType.Talent, true, EffectRarity.Legendary);
+    public static readonly EffectDefinition GodNpcs = new(RogueLikeEffectType.GodNpcs, RewardType.Talent, EffectScope.World, EffectRarity.Legendary, 1);
+    public static readonly EffectDefinition GravityControl = new(RogueLikeEffectType.GravityControl, RewardType.Talent, EffectScope.Personal, EffectRarity.Legendary, 1);
+    public static readonly EffectDefinition InfiniteAmmo = new(RogueLikeEffectType.InfiniteAmmo, RewardType.Talent, EffectScope.Personal, EffectRarity.Legendary, 1);
+    public static readonly EffectDefinition InfinitePierce = new(RogueLikeEffectType.InfinitePierce, RewardType.Talent, EffectScope.Personal, EffectRarity.Legendary, 1);
+    public static readonly EffectDefinition RandomOfEachNonlegendary = new(RogueLikeEffectType.RandomOfEachNonlegendary, RewardType.Talent, EffectScope.Personal, EffectRarity.Legendary);
+    public static readonly EffectDefinition Teleport = new(RogueLikeEffectType.Teleport, RewardType.Talent, EffectScope.Personal, EffectRarity.Legendary, 1);
+    public static readonly EffectDefinition DoubleLifeAndRegen = new(RogueLikeEffectType.DoubleLifeAndRegen, RewardType.Talent, EffectScope.Personal, EffectRarity.Legendary, 1);
+    public static readonly EffectDefinition BillionaireEnemies = new(RogueLikeEffectType.BillionaireEnemies, RewardType.Talent, EffectScope.World, EffectRarity.Legendary, 1);
+    public static readonly EffectDefinition SecondLife = new(RogueLikeEffectType.SecondLife, RewardType.Talent, EffectScope.Personal, EffectRarity.Legendary, 1);
+    public static readonly EffectDefinition InfiniteConsumables = new(RogueLikeEffectType.InfiniteConsumables, RewardType.Talent, EffectScope.Personal, EffectRarity.Legendary, 1);
+    public static readonly EffectDefinition DoubleSummoner = new(RogueLikeEffectType.DoubleSummonCount, RewardType.Talent, EffectScope.Personal, EffectRarity.Legendary, 1);
+    public static readonly EffectDefinition Overkill = new(RogueLikeEffectType.Overkill, RewardType.Talent, EffectScope.Personal, EffectRarity.Legendary);
+    public static readonly EffectDefinition BossHunter = new(RogueLikeEffectType.BossHunter, RewardType.Talent, EffectScope.Personal, EffectRarity.Legendary);
 
     #endregion
 
     #region Boss
 
-    public static readonly EffectDefinition FriendlySlimes = new(RogueLikeEffectType.FriendlySlimes, RewardType.Talent, true, EffectRarity.Boss);
-    public static readonly EffectDefinition EyeReward = new(RogueLikeEffectType.EyeReward, RewardType.Talent, true, EffectRarity.Boss);
-    public static readonly EffectDefinition EaterReward = new(RogueLikeEffectType.EaterReward, RewardType.Talent, true, EffectRarity.Boss);
-    public static readonly EffectDefinition BrainReward = new(RogueLikeEffectType.BrainReward, RewardType.Talent, true, EffectRarity.Boss);
-    public static readonly EffectDefinition BeeReward = new(RogueLikeEffectType.BeeReward, RewardType.Talent, true, EffectRarity.Boss);
-    public static readonly EffectDefinition SkeletronReward = new(RogueLikeEffectType.SkeletronReward, RewardType.Talent, true, EffectRarity.Boss);
-    public static readonly EffectDefinition DeerReward = new(RogueLikeEffectType.DeerReward, RewardType.Talent, true, EffectRarity.Boss);
-    public static readonly EffectDefinition WOFReward = new(RogueLikeEffectType.WOFReward, RewardType.Talent, true, EffectRarity.Boss);
-    public static readonly EffectDefinition QueenSlimeReward = new(RogueLikeEffectType.QueenSlimeReward, RewardType.Talent, true, EffectRarity.Boss);
-    public static readonly EffectDefinition TwinsRewards = new(RogueLikeEffectType.TwinsRewards, RewardType.Talent, true, EffectRarity.Boss);
-    public static readonly EffectDefinition DestroyerReward = new(RogueLikeEffectType.DestroyerReward, RewardType.Talent, true, EffectRarity.Boss);
-    public static readonly EffectDefinition SkeletronPrimeReward = new(RogueLikeEffectType.SkeletronPrimeReward, RewardType.Talent, true, EffectRarity.Boss);
-    public static readonly EffectDefinition PlaneterraReward = new(RogueLikeEffectType.PlaneterraReward, RewardType.Talent, true, EffectRarity.Boss);
-    public static readonly EffectDefinition GolemReward = new(RogueLikeEffectType.GolemReward, RewardType.Talent, true, EffectRarity.Boss);
-    public static readonly EffectDefinition DukeFishronReward = new(RogueLikeEffectType.DukeFishronReward, RewardType.Talent, true, EffectRarity.Boss);
-    public static readonly EffectDefinition EmpressReward = new(RogueLikeEffectType.EmpressReward, RewardType.Talent, true, EffectRarity.Boss);
-    public static readonly EffectDefinition LunaticReward = new(RogueLikeEffectType.LunaticReward, RewardType.Talent, true, EffectRarity.Boss);
-    public static readonly EffectDefinition SolPillarReward = new(RogueLikeEffectType.SolPillarReward, RewardType.Talent, true, EffectRarity.Boss);
-    public static readonly EffectDefinition NPillarReward = new(RogueLikeEffectType.NPillarReward, RewardType.Talent, true, EffectRarity.Boss);
-    public static readonly EffectDefinition VPillarReward = new(RogueLikeEffectType.VPillarReward, RewardType.Talent, true, EffectRarity.Boss);
-    public static readonly EffectDefinition StarPillarReward = new(RogueLikeEffectType.StarPillarReward, RewardType.Talent, true, EffectRarity.Boss);
-    public static readonly EffectDefinition MoonLordReward = new(RogueLikeEffectType.MoonLordReward, RewardType.Talent, true, EffectRarity.Boss);
-    public static readonly EffectDefinition DarkMageReward = new(RogueLikeEffectType.DarkMageReward, RewardType.Talent, true, EffectRarity.Boss);
-    public static readonly EffectDefinition OgreReward = new(RogueLikeEffectType.OgreReward, RewardType.Talent, true, EffectRarity.Boss);
-    public static readonly EffectDefinition BetsyReward = new(RogueLikeEffectType.BetsyReward, RewardType.Talent, true, EffectRarity.Boss);
-    public static readonly EffectDefinition DutchmanReward = new(RogueLikeEffectType.DutchmanReward, RewardType.Talent, true, EffectRarity.Boss);
-
-    public static readonly EffectDefinition
-        MourningWoodReward = new(RogueLikeEffectType.MourningWoodReward, RewardType.Talent, true, EffectRarity.Boss);
-
-    public static readonly EffectDefinition PumpkingReward = new(RogueLikeEffectType.PumpkingReward, RewardType.Talent, true, EffectRarity.Boss);
-    public static readonly EffectDefinition EverscreamReward = new(RogueLikeEffectType.EverscreamReward, RewardType.Talent, true, EffectRarity.Boss);
-    public static readonly EffectDefinition SantaReward = new(RogueLikeEffectType.SantaReward, RewardType.Talent, true, EffectRarity.Boss);
-    public static readonly EffectDefinition IceQueenReward = new(RogueLikeEffectType.IceQueenReward, RewardType.Talent, true, EffectRarity.Boss);
-    public static readonly EffectDefinition SaucerReward = new(RogueLikeEffectType.SaucerReward, RewardType.Talent, true, EffectRarity.Boss);
+    public static readonly EffectDefinition FriendlySlimes = new(RogueLikeEffectType.FriendlySlimes, RewardType.Talent, EffectScope.Personal, EffectRarity.Boss, 1);
+    public static readonly EffectDefinition EyeReward = new(RogueLikeEffectType.EyeReward, RewardType.Talent, EffectScope.Personal, EffectRarity.Boss, 1);
+    public static readonly EffectDefinition EaterReward = new(RogueLikeEffectType.EaterReward, RewardType.Talent, EffectScope.Personal, EffectRarity.Boss, 1);
+    public static readonly EffectDefinition BrainReward = new(RogueLikeEffectType.BrainReward, RewardType.Talent, EffectScope.Personal, EffectRarity.Boss, 1);
+    public static readonly EffectDefinition BeeReward = new(RogueLikeEffectType.BeeReward, RewardType.Talent, EffectScope.Personal, EffectRarity.Boss, 1);
+    public static readonly EffectDefinition SkeletronReward = new(RogueLikeEffectType.SkeletronReward, RewardType.Talent, EffectScope.Personal, EffectRarity.Boss, 1);
+    public static readonly EffectDefinition DeerReward = new(RogueLikeEffectType.DeerReward, RewardType.Talent, EffectScope.Personal, EffectRarity.Boss, 1);
+    public static readonly EffectDefinition WOFReward = new(RogueLikeEffectType.WOFReward, RewardType.Talent, EffectScope.Personal, EffectRarity.Boss, 1);
+    public static readonly EffectDefinition QueenSlimeReward = new(RogueLikeEffectType.QueenSlimeReward, RewardType.Talent, EffectScope.Personal, EffectRarity.Boss, 1);
+    public static readonly EffectDefinition TwinsRewards = new(RogueLikeEffectType.TwinsRewards, RewardType.Talent, EffectScope.Personal, EffectRarity.Boss, 1);
+    public static readonly EffectDefinition DestroyerReward = new(RogueLikeEffectType.DestroyerReward, RewardType.Talent, EffectScope.Personal, EffectRarity.Boss, 1);
+    public static readonly EffectDefinition SkeletronPrimeReward = new(RogueLikeEffectType.SkeletronPrimeReward, RewardType.Talent, EffectScope.Personal, EffectRarity.Boss, 1);
+    public static readonly EffectDefinition PlaneterraReward = new(RogueLikeEffectType.PlaneterraReward, RewardType.Talent, EffectScope.Personal, EffectRarity.Boss, 1);
+    public static readonly EffectDefinition GolemReward = new(RogueLikeEffectType.GolemReward, RewardType.Talent, EffectScope.Personal, EffectRarity.Boss, 1);
+    public static readonly EffectDefinition DukeFishronReward = new(RogueLikeEffectType.DukeFishronReward, RewardType.Talent, EffectScope.Personal, EffectRarity.Boss, 1);
+    public static readonly EffectDefinition EmpressReward = new(RogueLikeEffectType.EmpressReward, RewardType.Talent, EffectScope.Personal, EffectRarity.Boss, 1);
+    public static readonly EffectDefinition EmpressNightReward = new(RogueLikeEffectType.EmpressNightReward, RewardType.Talent, EffectScope.Personal, EffectRarity.Boss, 1);
+    public static readonly EffectDefinition LunaticReward = new(RogueLikeEffectType.LunaticReward, RewardType.Talent, EffectScope.Personal, EffectRarity.Boss, 1);
+    public static readonly EffectDefinition SolPillarReward = new(RogueLikeEffectType.SolPillarReward, RewardType.Talent, EffectScope.Personal, EffectRarity.Boss, 1);
+    public static readonly EffectDefinition NPillarReward = new(RogueLikeEffectType.NPillarReward, RewardType.Talent, EffectScope.Personal, EffectRarity.Boss, 1);
+    public static readonly EffectDefinition VPillarReward = new(RogueLikeEffectType.VPillarReward, RewardType.Talent, EffectScope.Personal, EffectRarity.Boss, 1);
+    public static readonly EffectDefinition StarPillarReward = new(RogueLikeEffectType.StarPillarReward, RewardType.Talent, EffectScope.Personal, EffectRarity.Boss, 1);
+    public static readonly EffectDefinition MoonLordReward = new(RogueLikeEffectType.MoonLordReward, RewardType.Talent, EffectScope.Personal, EffectRarity.Boss, 1);
+    public static readonly EffectDefinition GoblinArmyReward = new(RogueLikeEffectType.GoblinArmyReward, RewardType.Talent, EffectScope.Personal, EffectRarity.Boss, 1);
+    public static readonly EffectDefinition OldOnesArmyReward = new(RogueLikeEffectType.OldOnesArmyReward, RewardType.Talent, EffectScope.Personal, EffectRarity.Boss, 1);
+    public static readonly EffectDefinition PirateReward = new(RogueLikeEffectType.PirateReward, RewardType.Talent, EffectScope.World, EffectRarity.Boss, 1);
+    public static readonly EffectDefinition PumpkinMoonReward = new(RogueLikeEffectType.PumpkinMoonReward, RewardType.Talent, EffectScope.Personal, EffectRarity.Boss, 1);
+    public static readonly EffectDefinition FrostMoonReward = new(RogueLikeEffectType.FrostMoonReward, RewardType.Talent, EffectScope.Personal, EffectRarity.Boss, 1);
+    public static readonly EffectDefinition MartianReward = new(RogueLikeEffectType.MartianReward, RewardType.Talent, EffectScope.Personal, EffectRarity.Boss, 1);
 
     #endregion
 
     #region Curse
 
-    public static readonly EffectDefinition InfiniteEnemyPierce = new(RogueLikeEffectType.InfiniteEnemyPierce, RewardType.Curse, true, EffectRarity.Debuff);
-    public static readonly EffectDefinition AdditionalManaCostPercent = new(RogueLikeEffectType.AdditionalManaCostPercent, RewardType.Curse, false, EffectRarity.Debuff);
-    public static readonly EffectDefinition HurtFriendlies = new(RogueLikeEffectType.HurtFriendlies, RewardType.Curse, true, EffectRarity.Debuff);
-    public static readonly EffectDefinition IncreaseEnemyHp = new(RogueLikeEffectType.IncreaseEnemyHp, RewardType.Curse, false, EffectRarity.Debuff);
-    public static readonly EffectDefinition FlammablePlayer = new(RogueLikeEffectType.FlammablePlayer, RewardType.Curse, false, EffectRarity.Debuff);
-    public static readonly EffectDefinition FasterInfection = new(RogueLikeEffectType.FasterInfection, RewardType.Curse, false, EffectRarity.Debuff);
-    public static readonly EffectDefinition HardmodeEnemies = new(RogueLikeEffectType.HardmodeEnemies, RewardType.Curse, false, EffectRarity.Debuff);
-    public static readonly EffectDefinition OneHpBoss = new(RogueLikeEffectType.OneHpBoss, RewardType.Curse, true, EffectRarity.Debuff);
-    public static readonly EffectDefinition EliteEnemies = new(RogueLikeEffectType.EliteEnemies, RewardType.Curse, false, EffectRarity.Debuff);
-    public static readonly EffectDefinition RespawnBoss = new(RogueLikeEffectType.RespawnBoss, RewardType.Curse, true, EffectRarity.Debuff);
-    public static readonly EffectDefinition Misfire = new(RogueLikeEffectType.Misfire, RewardType.Curse, false, EffectRarity.Debuff);
-    public static readonly EffectDefinition GravFlip = new(RogueLikeEffectType.GravFlip, RewardType.Curse, false, EffectRarity.Debuff);
-    public static readonly EffectDefinition DebuffOnHit = new(RogueLikeEffectType.DebuffOnHit, RewardType.Curse, false, EffectRarity.Debuff);
-    public static readonly EffectDefinition ScreenFade = new(RogueLikeEffectType.ScreenFade, RewardType.Curse, false, EffectRarity.Debuff);
-    public static readonly EffectDefinition LoseMoneyOnHit = new(RogueLikeEffectType.LoseMoneyOnHit, RewardType.Curse, false, EffectRarity.Debuff);
-    public static readonly EffectDefinition DarkMinimap = new(RogueLikeEffectType.StopMinimapDiscovery, RewardType.Curse, true, EffectRarity.Debuff);
+    public static readonly EffectDefinition InfiniteEnemyPierce = new(RogueLikeEffectType.InfiniteEnemyPierce, RewardType.Curse, EffectScope.World, EffectRarity.Debuff, 1);
+    public static readonly EffectDefinition AdditionalManaCostPercent = new(RogueLikeEffectType.AdditionalManaCostPercent, RewardType.Curse, EffectScope.Personal, EffectRarity.Debuff);
+    public static readonly EffectDefinition HurtFriendlies = new(RogueLikeEffectType.HurtFriendlies, RewardType.Curse, EffectScope.Personal, EffectRarity.Debuff, 1);
+    public static readonly EffectDefinition IncreaseEnemyHp = new(RogueLikeEffectType.IncreaseEnemyHp, RewardType.Curse, EffectScope.World, EffectRarity.Debuff);
+    public static readonly EffectDefinition FlammablePlayer = new(RogueLikeEffectType.FlammablePlayer, RewardType.Curse, EffectScope.Personal, EffectRarity.Debuff, 1);
+    public static readonly EffectDefinition FasterInfection = new(RogueLikeEffectType.FasterInfection, RewardType.Curse, EffectScope.World, EffectRarity.Debuff, 1);
+    public static readonly EffectDefinition HardmodeEnemies = new(RogueLikeEffectType.HardmodeEnemies, RewardType.Curse, EffectScope.World, EffectRarity.Debuff, 1);
+    public static readonly EffectDefinition OneHpBoss = new(RogueLikeEffectType.OneHpBoss, RewardType.Curse, EffectScope.Personal, EffectRarity.Plague, 1);
+    public static readonly EffectDefinition EliteEnemies = new(RogueLikeEffectType.EliteEnemies, RewardType.Curse, EffectScope.World, EffectRarity.Debuff);
+    public static readonly EffectDefinition RespawnBoss = new(RogueLikeEffectType.RespawnBoss, RewardType.Curse, EffectScope.World, EffectRarity.Plague, 1);
+    public static readonly EffectDefinition Misfire = new(RogueLikeEffectType.Misfire, RewardType.Curse, EffectScope.Personal, EffectRarity.Debuff);
+    public static readonly EffectDefinition GravFlip = new(RogueLikeEffectType.GravFlip, RewardType.Curse, EffectScope.Personal, EffectRarity.Debuff);
+    public static readonly EffectDefinition DebuffOnHit = new(RogueLikeEffectType.DebuffOnHit, RewardType.Curse, EffectScope.Personal, EffectRarity.Debuff);
+    public static readonly EffectDefinition ScreenFade = new(RogueLikeEffectType.ScreenFade, RewardType.Curse, EffectScope.Personal, EffectRarity.Debuff, 1);
+    public static readonly EffectDefinition LoseMoneyOnHit = new(RogueLikeEffectType.LoseMoneyOnHit, RewardType.Curse, EffectScope.Personal, EffectRarity.Debuff);
+    public static readonly EffectDefinition DarkMinimap = new(RogueLikeEffectType.StopMinimapDiscovery, RewardType.Curse, EffectScope.Personal, EffectRarity.Debuff, 1);
+    public static readonly EffectDefinition Frail = new(RogueLikeEffectType.Frail, RewardType.Curse, EffectScope.Personal, EffectRarity.Debuff);
+    public static readonly EffectDefinition RustyArmor = new(RogueLikeEffectType.RustyArmor, RewardType.Curse, EffectScope.Personal, EffectRarity.Debuff);
+    public static readonly EffectDefinition HeavyBoots = new(RogueLikeEffectType.HeavyBoots, RewardType.Curse, EffectScope.Personal, EffectRarity.Debuff);
+    public static readonly EffectDefinition Blunted = new(RogueLikeEffectType.Blunted, RewardType.Curse, EffectScope.Personal, EffectRarity.Debuff);
+    public static readonly EffectDefinition BadMedicine = new(RogueLikeEffectType.BadMedicine, RewardType.Curse, EffectScope.Personal, EffectRarity.Debuff);
+    public static readonly EffectDefinition BadReputation = new(RogueLikeEffectType.BadReputation, RewardType.Curse, EffectScope.Personal, EffectRarity.Debuff);
+    public static readonly EffectDefinition CrackedGuard = new(RogueLikeEffectType.CrackedGuard, RewardType.Curse, EffectScope.Personal, EffectRarity.Debuff);
+    public static readonly EffectDefinition Jinxed = new(RogueLikeEffectType.Jinxed, RewardType.Curse, EffectScope.Personal, EffectRarity.Debuff);
+    public static readonly EffectDefinition SharpClaws = new(RogueLikeEffectType.SharpClaws, RewardType.Curse, EffectScope.World, EffectRarity.Debuff);
+    public static readonly EffectDefinition Crowded = new(RogueLikeEffectType.Crowded, RewardType.Curse, EffectScope.World, EffectRarity.Debuff);
+    public static readonly EffectDefinition Hardened = new(RogueLikeEffectType.Hardened, RewardType.Curse, EffectScope.World, EffectRarity.Debuff);
+    public static readonly EffectDefinition BossPride = new(RogueLikeEffectType.BossPride, RewardType.Curse, EffectScope.World, EffectRarity.Debuff);
 
     #endregion
 
     #region Other
 
-    public static readonly EffectDefinition Debug = new(RogueLikeEffectType.Debug, RewardType.Talent, true, EffectRarity.Debug);
-    public static readonly EffectDefinition Size = new(RogueLikeEffectType.Size, RewardType.Talent, true, EffectRarity.Debug);
+    public static readonly EffectDefinition Debug = new(RogueLikeEffectType.Debug, RewardType.Talent, EffectScope.Personal, EffectRarity.Debug, 1);
+    public static readonly EffectDefinition Size = new(RogueLikeEffectType.Size, RewardType.Talent, EffectScope.Personal, EffectRarity.Debug, 1);
 
     #endregion
 
@@ -362,6 +437,7 @@ public static class EffectLibrary
         #region Common
 
         { RogueLikeEffectType.BonusFlatHealth, BonusFlatHealth },
+        { RogueLikeEffectType.BonusFlatMana, BonusFlatMana },
         { RogueLikeEffectType.ExtraSummonSlot, ExtraSummonSlot },
         { RogueLikeEffectType.ExtraLuck, ExtraLuck },
         { RogueLikeEffectType.CheaperShops, CheaperShops },
@@ -376,6 +452,13 @@ public static class EffectLibrary
         { RogueLikeEffectType.FasterPlacing, FasterPlacing },
         { RogueLikeEffectType.FishingPower, FishingPower },
         { RogueLikeEffectType.MoreLures, MoreLures },
+        { RogueLikeEffectType.LongArms, LongArms },
+        { RogueLikeEffectType.HighVelocity, HighVelocity },
+        { RogueLikeEffectType.ThriftyCaster, ThriftyCaster },
+        { RogueLikeEffectType.LongWhip, LongWhip },
+        { RogueLikeEffectType.KeenEye, KeenEye },
+        { RogueLikeEffectType.TurtleShell, TurtleShell },
+        { RogueLikeEffectType.SharpEdges, SharpEdges },
 
         #endregion
 
@@ -390,6 +473,10 @@ public static class EffectLibrary
         { RogueLikeEffectType.Movespeed, Movespeed },
         { RogueLikeEffectType.RicherEnemies, RicherEnemies },
         { RogueLikeEffectType.LongerBuffs, LongerBuffs },
+        { RogueLikeEffectType.Frenzy, Frenzy },
+        { RogueLikeEffectType.RapidFire, RapidFire },
+        { RogueLikeEffectType.QuickCast, QuickCast },
+        { RogueLikeEffectType.FocusFire, FocusFire },
 
         #endregion
 
@@ -405,6 +492,11 @@ public static class EffectLibrary
         { RogueLikeEffectType.DamageBoostAll, DamageBoostAll },
         { RogueLikeEffectType.ExtraChoice, ExtraChoice },
         { RogueLikeEffectType.GroundMount, GroundMount },
+        { RogueLikeEffectType.Bloodthirst, Bloodthirst },
+        { RogueLikeEffectType.Sharpshooter, Sharpshooter },
+        { RogueLikeEffectType.ArcaneStockpile, ArcaneStockpile },
+        { RogueLikeEffectType.Fortify, Fortify },
+        { RogueLikeEffectType.BrutalCrits, BrutalCrits },
 
         #endregion
 
@@ -415,12 +507,17 @@ public static class EffectLibrary
         { RogueLikeEffectType.Swarm, DoubleSpawnHalfHp },
         { RogueLikeEffectType.DoubleJumpAndFall, DoubleJumpAndFall },
         { RogueLikeEffectType.ThreeCommons, ThreeCommons },
-        { RogueLikeEffectType.DoubleOres, DoubleOres },
+        { RogueLikeEffectType.DoubleBars, DoubleOres },
         { RogueLikeEffectType.OopsAllLegendaries, OopsAllLegendaries },
         { RogueLikeEffectType.SharedHealth, SharedHealth },
         { RogueLikeEffectType.AlwaysRegenMana, AlwaysRegenMana },
         { RogueLikeEffectType.ConvertDeadEnemies, ConvertDeadEnemies },
         { RogueLikeEffectType.FlyingMount, FlyingMount },
+        { RogueLikeEffectType.Executioner, Executioner },
+        { RogueLikeEffectType.Ricochet, Ricochet },
+        { RogueLikeEffectType.ChainSpark, ChainSpark },
+        { RogueLikeEffectType.PackTactics, PackTactics },
+        { RogueLikeEffectType.EchoStrike, EchoStrike },
 
         #endregion
 
@@ -437,6 +534,8 @@ public static class EffectLibrary
         { RogueLikeEffectType.SecondLife, SecondLife },
         { RogueLikeEffectType.InfiniteConsumables, InfiniteConsumables },
         { RogueLikeEffectType.DoubleSummonCount, DoubleSummoner },
+        { RogueLikeEffectType.Overkill, Overkill },
+        { RogueLikeEffectType.BossHunter, BossHunter },
 
         #endregion
 
@@ -458,22 +557,19 @@ public static class EffectLibrary
         { RogueLikeEffectType.GolemReward, GolemReward },
         { RogueLikeEffectType.DukeFishronReward, DukeFishronReward },
         { RogueLikeEffectType.EmpressReward, EmpressReward },
+        { RogueLikeEffectType.EmpressNightReward, EmpressNightReward },
         { RogueLikeEffectType.LunaticReward, LunaticReward },
         { RogueLikeEffectType.SolPillarReward, SolPillarReward },
         { RogueLikeEffectType.NPillarReward, NPillarReward },
         { RogueLikeEffectType.VPillarReward, VPillarReward },
         { RogueLikeEffectType.StarPillarReward, StarPillarReward },
         { RogueLikeEffectType.MoonLordReward, MoonLordReward },
-        { RogueLikeEffectType.DarkMageReward, DarkMageReward },
-        { RogueLikeEffectType.OgreReward, OgreReward },
-        { RogueLikeEffectType.BetsyReward, BetsyReward },
-        { RogueLikeEffectType.DutchmanReward, DutchmanReward },
-        { RogueLikeEffectType.MourningWoodReward, MourningWoodReward },
-        { RogueLikeEffectType.PumpkingReward, PumpkingReward },
-        { RogueLikeEffectType.EverscreamReward, EverscreamReward },
-        { RogueLikeEffectType.SantaReward, SantaReward },
-        { RogueLikeEffectType.IceQueenReward, IceQueenReward },
-        { RogueLikeEffectType.SaucerReward, SaucerReward },
+        { RogueLikeEffectType.GoblinArmyReward, GoblinArmyReward },
+        { RogueLikeEffectType.OldOnesArmyReward, OldOnesArmyReward },
+        { RogueLikeEffectType.PirateReward, PirateReward },
+        { RogueLikeEffectType.PumpkinMoonReward, PumpkinMoonReward },
+        { RogueLikeEffectType.FrostMoonReward, FrostMoonReward },
+        { RogueLikeEffectType.MartianReward, MartianReward },
 
         #endregion
 
@@ -495,6 +591,18 @@ public static class EffectLibrary
         { RogueLikeEffectType.ScreenFade, ScreenFade },
         { RogueLikeEffectType.LoseMoneyOnHit, LoseMoneyOnHit },
         { RogueLikeEffectType.StopMinimapDiscovery, DarkMinimap },
+        { RogueLikeEffectType.Frail, Frail },
+        { RogueLikeEffectType.RustyArmor, RustyArmor },
+        { RogueLikeEffectType.HeavyBoots, HeavyBoots },
+        { RogueLikeEffectType.Blunted, Blunted },
+        { RogueLikeEffectType.BadMedicine, BadMedicine },
+        { RogueLikeEffectType.BadReputation, BadReputation },
+        { RogueLikeEffectType.CrackedGuard, CrackedGuard },
+        { RogueLikeEffectType.Jinxed, Jinxed },
+        { RogueLikeEffectType.SharpClaws, SharpClaws },
+        { RogueLikeEffectType.Crowded, Crowded },
+        { RogueLikeEffectType.Hardened, Hardened },
+        { RogueLikeEffectType.BossPride, BossPride },
 
         #endregion
 
@@ -527,6 +635,13 @@ public static class EffectLibrary
         { RogueLikeEffectType.FasterPlacing, "Lego masters" },
         { RogueLikeEffectType.FishingPower, "Go fish" },
         { RogueLikeEffectType.MoreLures, "Mo' lures mo' fish" },
+        { RogueLikeEffectType.LongArms, "Long arms" },
+        { RogueLikeEffectType.HighVelocity, "High velocity" },
+        { RogueLikeEffectType.ThriftyCaster, "Thrifty caster" },
+        { RogueLikeEffectType.LongWhip, "Long whip" },
+        { RogueLikeEffectType.KeenEye, "Keen eye" },
+        { RogueLikeEffectType.TurtleShell, "Turtle shell" },
+        { RogueLikeEffectType.SharpEdges, "Sharp edges" },
 
         #endregion
 
@@ -542,6 +657,10 @@ public static class EffectLibrary
         { RogueLikeEffectType.Movespeed, "Quick feet" },
         { RogueLikeEffectType.RicherEnemies, "Barony" },
         { RogueLikeEffectType.LongerBuffs, "Slow metabolism" },
+        { RogueLikeEffectType.Frenzy, "Frenzy" },
+        { RogueLikeEffectType.RapidFire, "Rapid fire" },
+        { RogueLikeEffectType.QuickCast, "Quick cast" },
+        { RogueLikeEffectType.FocusFire, "Focus fire" },
 
         #endregion
 
@@ -557,6 +676,11 @@ public static class EffectLibrary
         { RogueLikeEffectType.DamageBoostAll, "All rounder" },
         { RogueLikeEffectType.ExtraChoice, "Analysis Paralysis" },
         { RogueLikeEffectType.GroundMount, "Gain random non flying mount" },
+        { RogueLikeEffectType.Bloodthirst, "Bloodthirst" },
+        { RogueLikeEffectType.Sharpshooter, "Sharpshooter" },
+        { RogueLikeEffectType.ArcaneStockpile, "Arcane stockpile" },
+        { RogueLikeEffectType.Fortify, "Fortify" },
+        { RogueLikeEffectType.BrutalCrits, "Brutal crits" },
 
         #endregion
 
@@ -567,12 +691,17 @@ public static class EffectLibrary
         { RogueLikeEffectType.Swarm, "swarming evil" },
         { RogueLikeEffectType.DoubleJumpAndFall, "The greater fall" },
         { RogueLikeEffectType.ThreeCommons, "Blessings of the meek" },
-        { RogueLikeEffectType.DoubleOres, "Natures bounty" },
-        { RogueLikeEffectType.OopsAllLegendaries, "OopsAllLegendaries" },
+        { RogueLikeEffectType.DoubleBars, "Pagma's successor " },
+        { RogueLikeEffectType.OopsAllLegendaries, "Oops All Legendaries" },
         { RogueLikeEffectType.SharedHealth, "All for one" },
         { RogueLikeEffectType.AlwaysRegenMana, "Spell slinger" },
         { RogueLikeEffectType.ConvertDeadEnemies, "Shadow monarch" },
         { RogueLikeEffectType.FlyingMount, "Gain random flying mount" },
+        { RogueLikeEffectType.Executioner, "Executioner" },
+        { RogueLikeEffectType.Ricochet, "Ricochet" },
+        { RogueLikeEffectType.ChainSpark, "Chain spark" },
+        { RogueLikeEffectType.PackTactics, "Pack tactics" },
+        { RogueLikeEffectType.EchoStrike, "Echo strike" },
 
         #endregion
 
@@ -585,10 +714,12 @@ public static class EffectLibrary
         { RogueLikeEffectType.RandomOfEachNonlegendary, "Lets go gambling" },
         { RogueLikeEffectType.Teleport, "Only amateurs need a rod" },
         { RogueLikeEffectType.DoubleLifeAndRegen, "Immortal" },
-        { RogueLikeEffectType.BillionaireEnemies, "Maybe get rid of?" },
+        { RogueLikeEffectType.BillionaireEnemies, "Eat the rich" },
         { RogueLikeEffectType.SecondLife, "Only just a dream (once a day)" },
         { RogueLikeEffectType.InfiniteConsumables, "Seems like a bug" },
         { RogueLikeEffectType.DoubleSummonCount, "Demon lord" },
+        { RogueLikeEffectType.Overkill, "Overkill" },
+        { RogueLikeEffectType.BossHunter, "Boss hunter" },
 
         #endregion
 
@@ -596,36 +727,33 @@ public static class EffectLibrary
 
         { RogueLikeEffectType.FriendlySlimes, "Usurper" },
         { RogueLikeEffectType.EyeReward, "Crazed Frenzy" },
-        { RogueLikeEffectType.EaterReward, "" },
-        { RogueLikeEffectType.BrainReward, "" },
-        { RogueLikeEffectType.BeeReward, "" },
-        { RogueLikeEffectType.SkeletronReward, "" },
-        { RogueLikeEffectType.DeerReward, "" },
-        { RogueLikeEffectType.WOFReward, "" },
-        { RogueLikeEffectType.QueenSlimeReward, "" },
-        { RogueLikeEffectType.TwinsRewards, "Shoot double projectiles? Twinshot?" },
-        { RogueLikeEffectType.DestroyerReward, "Laser drone pet?" },
-        { RogueLikeEffectType.SkeletronPrimeReward, "" },
-        { RogueLikeEffectType.PlaneterraReward, "Fast Chlorophite?" },
-        { RogueLikeEffectType.GolemReward, "Custom item for eclipse?" },
-        { RogueLikeEffectType.DukeFishronReward, "Permanently wet?" },
-        { RogueLikeEffectType.EmpressReward, "Infinite flight" },
-        { RogueLikeEffectType.LunaticReward, "Ethereal Dragon pet" },
-        { RogueLikeEffectType.SolPillarReward, "" },
-        { RogueLikeEffectType.NPillarReward, "" },
-        { RogueLikeEffectType.VPillarReward, "" },
-        { RogueLikeEffectType.StarPillarReward, "" },
-        { RogueLikeEffectType.MoonLordReward, "" },
-        { RogueLikeEffectType.DarkMageReward, "" },
-        { RogueLikeEffectType.OgreReward, "" },
-        { RogueLikeEffectType.BetsyReward, "" },
-        { RogueLikeEffectType.DutchmanReward, "" },
-        { RogueLikeEffectType.MourningWoodReward, "" },
-        { RogueLikeEffectType.PumpkingReward, "" },
-        { RogueLikeEffectType.EverscreamReward, "" },
-        { RogueLikeEffectType.SantaReward, "" },
-        { RogueLikeEffectType.IceQueenReward, "" },
-        { RogueLikeEffectType.SaucerReward, "" },
+        { RogueLikeEffectType.EaterReward, "Not Implemented Yet" }, //ghost crawlers crawl through blocks?
+        { RogueLikeEffectType.BrainReward, "Mind Games" },
+        { RogueLikeEffectType.BeeReward, "Angry Hive" },
+        { RogueLikeEffectType.SkeletronReward, "Bone Guard" },
+        { RogueLikeEffectType.DeerReward, "Shadow Hands" },
+        { RogueLikeEffectType.WOFReward, "Not Implemented Yet" },
+        { RogueLikeEffectType.QueenSlimeReward, "Crystal Quake" },
+        { RogueLikeEffectType.TwinsRewards, "Twinshot" },
+        { RogueLikeEffectType.DestroyerReward, "Probe Swarm" },
+        { RogueLikeEffectType.SkeletronPrimeReward, "Crushing Blow" },
+        { RogueLikeEffectType.PlaneterraReward, "Rooted" },
+        { RogueLikeEffectType.GolemReward, "Not Implemented Yet" },
+        { RogueLikeEffectType.DukeFishronReward, "Storm Chaser" },
+        { RogueLikeEffectType.EmpressReward, "Infinite Flight" },
+        { RogueLikeEffectType.EmpressNightReward, "Prismatic Bolts" },
+        { RogueLikeEffectType.LunaticReward, "Decoy" },
+        { RogueLikeEffectType.SolPillarReward, "Not Implemented Yet" },
+        { RogueLikeEffectType.NPillarReward, "Not Implemented Yet" },
+        { RogueLikeEffectType.VPillarReward, "Not Implemented Yet" },
+        { RogueLikeEffectType.StarPillarReward, "Not Implemented Yet" },
+        { RogueLikeEffectType.MoonLordReward, "Not Implemented Yet" },
+        { RogueLikeEffectType.GoblinArmyReward, "Master Tinkerer" },
+        { RogueLikeEffectType.OldOnesArmyReward, "Eternia's Garrison" },
+        { RogueLikeEffectType.PirateReward, "Plunder" },
+        { RogueLikeEffectType.PumpkinMoonReward, "Witching Hour" },
+        { RogueLikeEffectType.FrostMoonReward, "Cold Snap" },
+        { RogueLikeEffectType.MartianReward, "Tesla Shield" },
 
         #endregion
 
@@ -647,277 +775,247 @@ public static class EffectLibrary
         { RogueLikeEffectType.ScreenFade, "Exhaustion" },
         { RogueLikeEffectType.LoseMoneyOnHit, "Loose pockets" },
         { RogueLikeEffectType.StopMinimapDiscovery, "Blackout" },
+        { RogueLikeEffectType.Frail, "Frail" },
+        { RogueLikeEffectType.RustyArmor, "Rusty armour" },
+        { RogueLikeEffectType.HeavyBoots, "Heavy boots" },
+        { RogueLikeEffectType.Blunted, "Blunted" },
+        { RogueLikeEffectType.BadMedicine, "Bad medicine" },
+        { RogueLikeEffectType.BadReputation, "Bad reputation" },
+        { RogueLikeEffectType.CrackedGuard, "Cracked guard" },
+        { RogueLikeEffectType.Jinxed, "Jinxed" },
+        { RogueLikeEffectType.SharpClaws, "Sharp claws" },
+        { RogueLikeEffectType.Crowded, "Crowded" },
+        { RogueLikeEffectType.Hardened, "Hardened" },
+        { RogueLikeEffectType.BossPride, "Boss's pride" },
 
         #endregion
 
         #region Other
 
-        { RogueLikeEffectType.Debug, "" },
-        { RogueLikeEffectType.Size, "" },
+        { RogueLikeEffectType.Debug, "DEBUG" },
+        { RogueLikeEffectType.Size, "SIZE" },
 
         #endregion
 
     };
 
-    public static Dictionary<RogueLikeEffectType, string> EffectText = new Dictionary<RogueLikeEffectType, string>() {
+    public static Dictionary<RogueLikeEffectType, Func<int, string>> EffectText = new Dictionary<RogueLikeEffectType, Func<int, string>>() {
 
         #region Common
 
-        { RogueLikeEffectType.BonusFlatHealth, $"Adds {CAConfigData.FlatHealthDisplay} max HP" },
-        { RogueLikeEffectType.ExtraSummonSlot, $"Provides an additional summon slot" },
-        { RogueLikeEffectType.ExtraLuck, $"Increase luck by {CAConfigData.ExtraLuckDisplay}" },
-        { RogueLikeEffectType.CheaperShops, $"Decrease shop prices by {CAConfigData.CheaperShopsDisplay}%" },
-        { RogueLikeEffectType.HealthRegen, $"Increases health regen by {CAConfigData.HealthRegenDisplay}"},
-        { RogueLikeEffectType.ManaRegen,   $"Increases mana regen by {CAConfigData.ManaRegenDisplay} "},
-        { RogueLikeEffectType.DamageBoostMelee, $"Increase melee damage by {5}%" },
-        { RogueLikeEffectType.DamageBoostRanged, $"Increase ranged damage by {5}%" },
-        { RogueLikeEffectType.DamageBoostMagic, $"Increase magic damage by {5}%" },
-        { RogueLikeEffectType.DamageBoostSummon, $"Increase summon damage by {5}%" },
-        { RogueLikeEffectType.Knockback, $"Increase knockback by {CAConfigData.KnockbackDisplay}%" },
-        { RogueLikeEffectType.FasterMining, $"Allows you to mine {CAConfigData.MineSpeedDisplay}% faster" },
-        { RogueLikeEffectType.FasterPlacing, $"Allows you to place blocks {CAConfigData.PlaceSpeedDisplay}% faster" },
-        { RogueLikeEffectType.FishingPower, $"Adds {CAConfigData.FishingPowerDisplay} fishing power" },
-        { RogueLikeEffectType.MoreLures, $"Provides an extra lure when fishing" },
+        { RogueLikeEffectType.BonusFlatHealth, stacks => $"Adds {Total(CAConfigData.FlatHealthAmount, stacks)} max HP" },
+        { RogueLikeEffectType.BonusFlatMana, stacks => $"Adds {Total(CAConfigData.FlatManaAmount, stacks)} max mana" },
+        { RogueLikeEffectType.ExtraLuck, stacks => $"Increase luck by {Total(CAConfigData.ExtraLuckAmount, stacks)}" },
+        { RogueLikeEffectType.CheaperShops, stacks => $"Decrease shop prices by {Percent(CAConfigData.CheaperShopsDisplay, stacks)}" },
+        { RogueLikeEffectType.HealthRegen, stacks => $"Heal for {FormatStacks(GetHealPerSecond(stacks), GetHealPerSecond(1), stacks, "")} health per second at your current max health" },
+        { RogueLikeEffectType.ManaRegen, stacks => $"Increases mana regen by {Total(CAConfigData.ManaRegenDisplay, stacks)} " },
+        { RogueLikeEffectType.DamageBoostMelee, stacks => $"Increase melee damage by {Percent(CAConfigData.DamageBoostMelee * 100, stacks)}" },
+        { RogueLikeEffectType.DamageBoostRanged, stacks => $"Increase ranged damage by {Percent(CAConfigData.DamageBoostRanged * 100, stacks)}" },
+        { RogueLikeEffectType.DamageBoostMagic, stacks => $"Increase magic damage by {Percent(CAConfigData.DamageBoostMagic * 100, stacks)}" },
+        { RogueLikeEffectType.DamageBoostSummon, stacks => $"Increase summon damage by {Percent(CAConfigData.DamageBoostSummon * 100, stacks)}" },
+        { RogueLikeEffectType.Knockback, stacks => $"Increase knockback by {Percent(CAConfigData.KnockbackDisplay, stacks)}" },
+        { RogueLikeEffectType.FasterMining, stacks => $"Allows you to mine {Percent(CAConfigData.MineSpeedDisplay, stacks)} faster" },
+        { RogueLikeEffectType.FasterPlacing, stacks => $"Allows you to place blocks {Percent(CAConfigData.PlaceSpeedDisplay, stacks)} faster" },
+        //interaction range?
+        { RogueLikeEffectType.FishingPower, stacks => $"Adds {Total(CAConfigData.FishingPowerDisplay, stacks)} fishing power" },
+        { RogueLikeEffectType.MoreLures, stacks => stacks == 1 ? "Provides an extra lure when fishing" : $"Provides {stacks} extra lures when fishing" },
+        { RogueLikeEffectType.LongArms, stacks => $"Your melee weapons are {Percent(CAConfigData.LongArmsDisplay, stacks)} bigger" },
+        { RogueLikeEffectType.HighVelocity, stacks => $"Your ranged projectiles fly {Percent(CAConfigData.HighVelocityDisplay, stacks)} faster" },
+        { RogueLikeEffectType.ThriftyCaster, stacks => $"Your spells cost {Shrinking(CAConfigData.ThriftyCasterDisplay, stacks)} less mana" },
+        { RogueLikeEffectType.LongWhip, stacks => $"Your whips reach {Percent(CAConfigData.LongWhipDisplay, stacks)} further" },
+        { RogueLikeEffectType.KeenEye, stacks => $"Increase crit chance by {Percent(CAConfigData.KeenEyeAmount, stacks)}" },
+        { RogueLikeEffectType.TurtleShell, stacks => $"Gain {Total(CAConfigData.TurtleShellAmount, stacks)} defense" },
+        { RogueLikeEffectType.SharpEdges, stacks => $"Your attacks ignore {Total(CAConfigData.SharpEdgesAmount, stacks)} defense" },
 
         #endregion
 
         #region Uncommon
 
-        { RogueLikeEffectType.FlammableMobs, $"Attacks set mobs on fire for {CAConfigData.IfritDpsDisplay} damage per second for {CAConfigData.IfritDurationDisplay} seconds" },
-        { RogueLikeEffectType.BonusPercentHealth, $"Gain {CAConfigData.PercentHealthDisplay}% more health" },
-        { RogueLikeEffectType.GuaranteeEpic, $"Your next reward options are all epic" },
-        { RogueLikeEffectType.FasterSummons, $"Your summons move and fire {CAConfigData.FasterSummonMSDisplay}% faster" },
-        { RogueLikeEffectType.RandomPermBuff, $"Gain a random potion buff permanently" },
-        { RogueLikeEffectType.Endurance, $"Gain {CAConfigData.EnduranceDisplay}% damage reduction" },
-        { RogueLikeEffectType.Movespeed, $"Gain {CAConfigData.MovespeedDisplay}% movespeed" },
-        { RogueLikeEffectType.RicherEnemies, $"Enemies drop {CAConfigData.ExtraCoinPercentDisplay}% more coins" },
-        { RogueLikeEffectType.LongerBuffs, $"Buffs last {CAConfigData.BuffDurationDisplay}% longer" },
+        { RogueLikeEffectType.FlammableMobs, stacks => $"Attacks set mobs on fire for {Total(CAConfigData.IfritDpsDisplay, stacks)} hp/s of damage for {CAConfigData.IfritDurationDisplay} seconds" },
+        { RogueLikeEffectType.BonusPercentHealth, stacks => $"Gain {Percent(CAConfigData.PercentHealthDisplay, stacks)} more health" },
+        { RogueLikeEffectType.ExtraSummonSlot, stacks => stacks == 1 ? "Provides an additional summon slot" : $"Provides {stacks} additional summon slots" },
+        { RogueLikeEffectType.GuaranteeEpic, stacks => stacks == 1 ? "Your next talent options are all epic" : $"Your next {stacks} talent choices are all epic" },
+        { RogueLikeEffectType.FasterSummons, stacks => $"Your summons move and fire {Percent(CAConfigData.FasterSummonDisplay, stacks)} faster" },
+        { RogueLikeEffectType.RandomPermBuff, stacks => stacks == 1 ? "Gain a random potion buff permanently" : $"Gain {stacks} random potion buffs permanently" },
+        { RogueLikeEffectType.Endurance, stacks => $"Take {Shrinking(CAConfigData.EnduranceDisplay, stacks)} less damage" },
+        { RogueLikeEffectType.Movespeed, stacks => $"Gain {Percent(CAConfigData.MovespeedDisplay, stacks)} movespeed" },
+        { RogueLikeEffectType.RicherEnemies, stacks => $"Enemies drop {Percent(CAConfigData.ExtraCoinPercentDisplay, stacks)} more coins" },
+        { RogueLikeEffectType.LongerBuffs, stacks => $"Buffs last {Percent(CAConfigData.BuffDurationDisplay, stacks)} longer" },
+        { RogueLikeEffectType.Frenzy, stacks => $"Attack {Percent(CAConfigData.FrenzyDisplay, stacks)} faster with melee weapons" },
+        { RogueLikeEffectType.RapidFire, stacks => $"Attack {Percent(CAConfigData.RapidFireDisplay, stacks)} faster with ranged weapons" },
+        { RogueLikeEffectType.QuickCast, stacks => $"Attack {Percent(CAConfigData.QuickCastDisplay, stacks)} faster with magic weapons" },
+        { RogueLikeEffectType.FocusFire, stacks => $"Your summons deal {Total(CAConfigData.FocusFireAmount, stacks)} more damage to enemies hit by your whips" },
 
         #endregion
 
         #region Rare
 
-        { RogueLikeEffectType.InstaKill, $"{CAConfigData.InstaKillDisplay}% chance to instakill a non boss" },
-        { RogueLikeEffectType.ExtraRerolls, $"Gain {3} rerolls" },
-        { RogueLikeEffectType.GainMoney, $"Gain between {CAConfigData.FlatMoneyMinDisplay} silver coins and {CAConfigData.FlatMoneyMaxDisplay} platinum coins" },
-        { RogueLikeEffectType.ExtraCraft, $"{CAConfigData.ExtraCraftDisplay}% chance to get an extra item when crafting" },
-        { RogueLikeEffectType.FreeLightPet, $"Gives you a permanent free pet that generates a lot of light" },
-        { RogueLikeEffectType.TurretPet, $"Gives you a flying drone that shoots enemies" },
-        { RogueLikeEffectType.HealAbility, $"Active ability that heals you and nearby allies for {CAConfigData.HealAbilityDisplay}hp ({CAConfigData.HealAbilityCdDisplay})" },
-        { RogueLikeEffectType.DamageBoostAll, $"Gives a {CAConfigData.AllDamageBoostDisplay}% damage boost to all damage" },
-        { RogueLikeEffectType.ExtraChoice, $"Gain a {5}th choice for future rewards" },
-        { RogueLikeEffectType.GroundMount, $"Gain a toggleable permanent mount" },
+        { RogueLikeEffectType.InstaKill, stacks => $"{Chance(CAConfigData.InstaKillDisplay, stacks)} chance to instakill a non boss" },
+        { RogueLikeEffectType.ExtraRerolls, stacks => $"Gain {Total(CAConfigData.ExtraRerollDisplay, stacks)} rerolls per new boss killed" },
+        { RogueLikeEffectType.GainMoney, _ => $"Gain between {CAConfigData.FlatMoneyMinDisplay} and {CAConfigData.FlatMoneyMaxDisplay}" },
+        { RogueLikeEffectType.ExtraCraft, stacks => $"{Chance(CAConfigData.ExtraCraftDisplay, stacks)} chance to get an extra item when crafting" },
+        { RogueLikeEffectType.FreeLightPet, _ => "Gives you a permanent free pet that generates a lot of light" },
+        { RogueLikeEffectType.TurretPet, _ => $"Gives you a flying drone that shoots enemies for {CAConfigData.DroneDamage} damage" },
+        { RogueLikeEffectType.HealAbility, _ => $"Active ability that heals you and nearby allies for {CAConfigData.HealAbilityDisplay}hp (cd {CAConfigData.HealAbilityCdDisplay} seconds)" },
+        { RogueLikeEffectType.DamageBoostAll, stacks => $"Gives a {Percent(CAConfigData.AllDamageBoostDisplay, stacks)} damage boost to all damage" },
+        { RogueLikeEffectType.ExtraChoice, _ => "Gain an extra choice for future rewards" },
+        { RogueLikeEffectType.GroundMount, _ => "Gain a random ground mount, toggled with its own key" },
+        { RogueLikeEffectType.Bloodthirst, stacks => $"Heal for {Percent(CAConfigData.BloodthirstDisplay, stacks)} of your melee damage, up to {CAConfigData.BloodthirstMaxHealAmount} health per second" },
+        { RogueLikeEffectType.Sharpshooter, stacks => $"Deal {Percent(CAConfigData.SharpshooterDisplay, stacks)} more ranged damage to enemies more than {CAConfigData.SharpshooterRangeAmount} tiles away" },
+        { RogueLikeEffectType.ArcaneStockpile, stacks => $"Gain {Percent(CAConfigData.ArcaneStockpileDisplay, stacks)} magic damage for every {CAConfigData.ArcaneStockpileManaAmount} max mana" },
+        { RogueLikeEffectType.Fortify, stacks => stacks == 1 ? "Provides an additional sentry slot" : $"Provides {stacks} additional sentry slots" },
+        { RogueLikeEffectType.BrutalCrits, stacks => $"Your crits deal {Percent(CAConfigData.BrutalCritsDisplay, stacks)} more damage" },
 
         #endregion
 
         #region Epic
 
-        { RogueLikeEffectType.SlowEnemiesOnHit, $"Attacks slow enemies by {CAConfigData.ShivaSlowDisplay}% for {CAConfigData.ShivaDurationDisplay} seconds" },
-        { RogueLikeEffectType.GlassPlayer, $"Increases all damage by {CAConfigData.GlassPlayerDamageDisplay}% but reduces health to {CAConfigData.GlassPlayerMaxHealthDisplay}%" },
-        { RogueLikeEffectType.Swarm, $"When one enemy would spawn {CAConfigData.SwarmSpawnDisplay} instead but have {CAConfigData.SwarmHealthDisplay}% health" },
-        { RogueLikeEffectType.DoubleJumpAndFall, $"Double your amount of jumps but increase fall damage by {CAConfigData.FallDamageDisplay}%" },
-        { RogueLikeEffectType.ThreeCommons, $"Gain {3} random common talents" },
-        { RogueLikeEffectType.DoubleOres, $"All ores drop double the amount" },
-        { RogueLikeEffectType.OopsAllLegendaries, $"Your next reward will all be legendaries" },
-        { RogueLikeEffectType.SharedHealth, $"Combine all players health, but everyone takes damage together" },
-        { RogueLikeEffectType.AlwaysRegenMana, $"Continue to regen mana even when using mana but at 25% rate. (Normal mana regen when not using mana)" },
-        { RogueLikeEffectType.ConvertDeadEnemies, $"10% chance for any enemies you kill to come back as shades (Probably too ambitious)" },
-        { RogueLikeEffectType.FlyingMount, $"Gain a toggleable flying mount" },
+        { RogueLikeEffectType.SlowEnemiesOnHit, _ => $"Attacks slow enemies by {CAConfigData.ShivaSlowDisplay}% for {CAConfigData.ShivaDurationDisplay} seconds" },
+        { RogueLikeEffectType.GlassPlayer, _ => $"Increases all damage by {CAConfigData.GlassPlayerDamageDisplay}% but reduces max health by {CAConfigData.GlassPlayerMaxHealthDisplay}%" },
+        { RogueLikeEffectType.Swarm, _ => $"When one enemy would spawn {CAConfigData.SwarmSpawnDisplay} extra will spawn, but enemies have {CAConfigData.SwarmHealthDisplay}% less health" },
+        { RogueLikeEffectType.DoubleJumpAndFall, _ => $"Double your amount of jumps but increase fall damage by {CAConfigData.FallDamageDisplay}%" },
+        { RogueLikeEffectType.ThreeCommons, _ => $"Gain {3} random common talents" },
+        { RogueLikeEffectType.DoubleBars, _ => "Smelting ore gives double the bars" },
+        { RogueLikeEffectType.OopsAllLegendaries, stacks => stacks == 1 ? "Your next talent options are all legendary" : $"Your next {stacks} talent choices are all legendary" },
+        { RogueLikeEffectType.SharedHealth, _ => "Combine all players health, but everyone takes damage together" },
+        { RogueLikeEffectType.AlwaysRegenMana, _ => $"Your mana regenerates without delay, at {CAConfigData.CastingManaRegenDisplay}% speed while casting" },
+        { RogueLikeEffectType.ConvertDeadEnemies, _ => $"Enemies you kill have a {CAConfigData.ShadeChanceDisplay}% chance to come back as shades that fight for you for {CAConfigData.ShadeDuration} seconds, scaling with summon damage" },
+        { RogueLikeEffectType.FlyingMount, _ => "Gain a random flying mount, toggled with its own key" },
+        { RogueLikeEffectType.Executioner, stacks => $"Deal {Percent(CAConfigData.ExecutionerDisplay, stacks)} more melee damage to enemies below {CAConfigData.ExecutionerHealthDisplay}% health" },
+        { RogueLikeEffectType.Ricochet, stacks => $"Your ranged projectiles bounce to {(stacks == 1 ? "another enemy" : $"{stacks} other enemies")} within {CAConfigData.RicochetRangeAmount} tiles" },
+        { RogueLikeEffectType.ChainSpark, stacks => $"Your magic hits arc to {(stacks == 1 ? "another enemy" : $"{stacks} other enemies")} within {CAConfigData.ChainSparkRangeAmount} tiles for {CAConfigData.ChainSparkDisplay}% of their damage" },
+        { RogueLikeEffectType.PackTactics, stacks => $"Gain {Percent(CAConfigData.PackTacticsDisplay, stacks)} summon damage for every minion slot in use" },
+        { RogueLikeEffectType.EchoStrike, stacks => $"Your hits have a {Percent(CAConfigData.EchoStrikeDisplay, stacks)} chance to land twice" },
 
         #endregion
 
         #region Legendary
 
-        { RogueLikeEffectType.GodNpcs, $"Town npcs are immune to damage and have {CAConfigData.GodNpcDamageDisplay}% increased damage, and {CAConfigData.GodNpcASDisplay}% more attack speed" },
-        { RogueLikeEffectType.GravityControl, $"Gain the ability to toggle the direction of gravity" },
-        { RogueLikeEffectType.InfiniteAmmo, $"Gives all projectiles infinite ammo" },
-        { RogueLikeEffectType.InfinitePierce, $"Gives all projectiles infinite pierce" },
-        { RogueLikeEffectType.RandomOfEachNonlegendary, $"Gain {2} Commons, {2} uncommons, {2} rares and {2} epics" },
-        { RogueLikeEffectType.Teleport, $"Teleport to your mouse locations on a hotkey (cd {CAConfigData.TeleportCdDisplay} seconds)" },
-        { RogueLikeEffectType.DoubleLifeAndRegen, $"Doubles max life and life regen" },
-        { RogueLikeEffectType.BillionaireEnemies, $"Enemies always drop between {CAConfigData.BillionareMinDropDisplay} and {CAConfigData.BillionareMaxDropDisplay}" },
-        { RogueLikeEffectType.SecondLife, $"Once per in game die health to full if you were to die" },
-        { RogueLikeEffectType.InfiniteConsumables, $"Consumables are no longer consumed" },
-        { RogueLikeEffectType.DoubleSummonCount, $"Gain double pet summons" },
+        { RogueLikeEffectType.GodNpcs, _ => "Town npcs are immune to damage and have greatly increased attack speed and health" },
+        { RogueLikeEffectType.GravityControl, _ => "Gain the ability to toggle the direction of gravity" },
+        { RogueLikeEffectType.InfiniteAmmo, _ => "Gives all projectiles infinite ammo" },
+        { RogueLikeEffectType.InfinitePierce, _ => "Gives all projectiles infinite pierce" },
+        { RogueLikeEffectType.RandomOfEachNonlegendary, _ => $"Gain {2} Commons, {2} uncommons, {2} rares and {2} epics" },
+        { RogueLikeEffectType.Teleport, _ => $"Teleport to your mouse locations on a hotkey (cd {CAConfigData.TeleportCdDisplay} seconds)" },
+        { RogueLikeEffectType.DoubleLifeAndRegen, _ => "Doubles max life and life regen" },
+        { RogueLikeEffectType.BillionaireEnemies, _ => $"Enemies always drop at least {CAConfigData.BillionareMinDropDisplay} to {CAConfigData.BillionareMaxDropDisplay} copper worth of coins" },
+        { RogueLikeEffectType.SecondLife, _ => "Once per in game day heal to full if you were to die" },
+        { RogueLikeEffectType.InfiniteConsumables, _ => "Consumables are no longer consumed" },
+        { RogueLikeEffectType.DoubleSummonCount, _ => "Gain double pet summons" },
+        { RogueLikeEffectType.Overkill, stacks => $"{Percent(CAConfigData.OverkillDisplay, stacks)} of the excess damage of a kill hits the nearest enemy within {CAConfigData.OverkillRangeAmount} tiles" },
+        { RogueLikeEffectType.BossHunter, stacks => $"Deal {Percent(CAConfigData.BossHunterDisplay, stacks)} more damage to bosses" },
 
         #endregion
 
         #region Boss
 
-        { RogueLikeEffectType.FriendlySlimes, "Slimes are now your friends" },
-        { RogueLikeEffectType.EyeReward, "No effect text yet" },
-        { RogueLikeEffectType.EaterReward, "No effect text yet" },
-        { RogueLikeEffectType.BrainReward, "No effect text yet" },
-        { RogueLikeEffectType.BeeReward, "No effect text yet" },
-        { RogueLikeEffectType.SkeletronReward, "No effect text yet" },
-        { RogueLikeEffectType.DeerReward, "No effect text yet" },
-        { RogueLikeEffectType.WOFReward, "No effect text yet" },
+        { RogueLikeEffectType.FriendlySlimes, _ => "Slimes are now your friends" },
+        { RogueLikeEffectType.EyeReward, _ => $"Below half health you deal {CAConfigData.CrazedFrenzyBoostDisplay}% more damage and gain {CAConfigData.CrazedFrenzyBoostDisplay}% movespeed" },
+        { RogueLikeEffectType.EaterReward, _ => "No effect text yet" },
+        { RogueLikeEffectType.BrainReward, _ => $"{CAConfigData.MindGamesChanceDisplay}% chance to dodge a hit and confuse nearby enemies for {CAConfigData.MindGamesConfuse} seconds" },
+        { RogueLikeEffectType.BeeReward, _ => $"Getting hit releases {CAConfigData.AngryHiveBees} homing bees" },
+        { RogueLikeEffectType.SkeletronReward, _ => $"Two bone hands circle you and hit enemies for {CAConfigData.BoneGuardDamage} damage" },
+        { RogueLikeEffectType.DeerReward, _ => $"Your hits have a {CAConfigData.ShadowHandsChanceDisplay}% chance to summon shadow hands that hurt a non boss enemy and hold it in place for {CAConfigData.ShadowHandsDuration} seconds" },
+        { RogueLikeEffectType.WOFReward, _ => "No effect text yet" },
 
-        { RogueLikeEffectType.QueenSlimeReward, "No effect text yet" },
-        { RogueLikeEffectType.TwinsRewards, "No effect text yet" },
-        { RogueLikeEffectType.DestroyerReward, "No effect text yet" },
-        { RogueLikeEffectType.SkeletronPrimeReward, "No effect text yet" },
-        { RogueLikeEffectType.PlaneterraReward, "No effect text yet" },
-        { RogueLikeEffectType.GolemReward, "No effect text yet" },
-        { RogueLikeEffectType.DukeFishronReward, "No effect text yet" },
-        { RogueLikeEffectType.EmpressReward, "No effect text yet" },
-        { RogueLikeEffectType.LunaticReward, "No effect text yet" },
-        { RogueLikeEffectType.SolPillarReward, "No effect text yet" },
-        { RogueLikeEffectType.NPillarReward, "No effect text yet" },
-        { RogueLikeEffectType.VPillarReward, "No effect text yet" },
-        { RogueLikeEffectType.StarPillarReward, "No effect text yet" },
-        { RogueLikeEffectType.MoonLordReward, "No effect text yet" },
+        { RogueLikeEffectType.QueenSlimeReward, _ => $"Landing after falling {CAConfigData.CrystalQuakeMinFall} tiles sends out a rainbow wave for {CAConfigData.CrystalQuakeDamage} damage" },
+        { RogueLikeEffectType.TwinsRewards, _ => $"{CAConfigData.TwinshotChanceDisplay}% chance to fire a second projectile" },
+        { RogueLikeEffectType.DestroyerReward, _ => $"A probe fires lasers at enemies, up to {CAConfigData.ProbeSwarmMaxProbes} join you the lower your health is" },
+        { RogueLikeEffectType.SkeletronPrimeReward, _ => $"Every {CAConfigData.CrushingBlowCd} seconds your next hit deals {CAConfigData.CrushingBlowMultiplier}x damage" },
+        { RogueLikeEffectType.PlaneterraReward, _ => $"While hanging from a grappling hook you deal {CAConfigData.RootedDamageBoostDisplay}% more damage and regenerate {CAConfigData.RootedRegen} health per second" },
+        { RogueLikeEffectType.GolemReward, _ => "No effect text yet" },
+        { RogueLikeEffectType.DukeFishronReward, _ => $"You are always wet, and move and attack {CAConfigData.StormChaserBoostDisplay}% faster in water or rain" },
+        { RogueLikeEffectType.EmpressReward, _ => "Your wings and rocket boots never run out" },
+        { RogueLikeEffectType.EmpressNightReward, _ => $"Your hits have a {CAConfigData.PrismaticBoltsChanceDisplay}% chance to release a homing rainbow bolt for {CAConfigData.PrismaticBoltsDamageDisplay}% of their damage" },
+        { RogueLikeEffectType.LunaticReward, _ => $"Getting hit leaves a decoy that non boss enemies chase, it explodes after {CAConfigData.DecoyFuse} seconds for {CAConfigData.DecoyDamage} damage (cd {CAConfigData.DecoyCd} seconds)" },
+        { RogueLikeEffectType.SolPillarReward, _ => "No effect text yet" },
+        { RogueLikeEffectType.NPillarReward, _ => "No effect text yet" },
+        { RogueLikeEffectType.VPillarReward, _ => "No effect text yet" },
+        { RogueLikeEffectType.StarPillarReward, _ => "No effect text yet" },
+        { RogueLikeEffectType.MoonLordReward, _ => "No effect text yet" },
 
-        { RogueLikeEffectType.DarkMageReward, "No effect text yet" },
-        { RogueLikeEffectType.OgreReward, "No effect text yet" },
-        { RogueLikeEffectType.BetsyReward, "No effect text yet" },
-        { RogueLikeEffectType.DutchmanReward, "No effect text yet" },
-        { RogueLikeEffectType.MourningWoodReward, "No effect text yet" },
-        { RogueLikeEffectType.PumpkingReward, "No effect text yet" },
-        { RogueLikeEffectType.EverscreamReward, "No effect text yet" },
-        { RogueLikeEffectType.SantaReward, "No effect text yet" },
-        { RogueLikeEffectType.IceQueenReward, "No effect text yet" },
-        { RogueLikeEffectType.SaucerReward, "No effect text yet" },
+        { RogueLikeEffectType.GoblinArmyReward, _ => $"Reforging costs {CAConfigData.ReforgeDiscountDisplay}% less" },
+        { RogueLikeEffectType.OldOnesArmyReward, _ => $"Gain {CAConfigData.ExtraSentrySlots} sentry slots and your sentries deal {CAConfigData.SentryDamageBoostDisplay}% more damage" },
+        { RogueLikeEffectType.PirateReward, _ => $"Enemies drop {CAConfigData.PlunderCoinIncreaseDisplay}% more coins" },
+        { RogueLikeEffectType.PumpkinMoonReward, _ => $"At night you deal {CAConfigData.WitchingHourDamageBoostDisplay}% more damage and gain {CAConfigData.WitchingHourMovespeedDisplay}% movespeed" },
+        { RogueLikeEffectType.FrostMoonReward, _ => $"Getting hit freezes nearby non boss enemies for {CAConfigData.ColdSnapDuration} seconds (cd {CAConfigData.ColdSnapCd} seconds)" },
+        { RogueLikeEffectType.MartianReward, _ => $"Every {CAConfigData.TeslaShieldCd} seconds gain a shield that blocks a hit and shocks nearby enemies for {CAConfigData.TeslaShieldDamage} damage" },
 
         #endregion
 
         #region Curse
 
-        { RogueLikeEffectType.InfiniteEnemyPierce, $"You have insulted Artemis, she now grants enemy projectiles with infinite pierce" },
-        { RogueLikeEffectType.AdditionalManaCostPercent, $"Your mana costs are increased by {CAConfigData.ExtraManaCostDisplay}%" },
-        { RogueLikeEffectType.HurtFriendlies, $"Lose all empathy, your attacks now hit friendly npcs" },
-        { RogueLikeEffectType.IncreaseEnemyHp, $"Enemies gain {CAConfigData.BulkUpHpDisplay}% more hp ({CAConfigData.BulkUpHpDisplay/2}% for bosses)" },
-        { RogueLikeEffectType.FlammablePlayer, $"Enemies have learned the ways of the underworlds, their attack will set you on fire for {CAConfigData.BurningRageDPSDisplay} hp/s for {CAConfigData.BurningRageDurationDisplay} seconds" },
-        { RogueLikeEffectType.FasterInfection, $"Infection spreads {CAConfigData.FasterInfectionDisplay}% faster in hardmode" },
-        { RogueLikeEffectType.HardmodeEnemies, $"On death enemies have {CAConfigData.HardmodeEnemyDisplay}% to spawn a random non event hardmode energy" },
-        { RogueLikeEffectType.OneHpBoss, $"Set your current hp to {1} when you a boss spawns" },
-        { RogueLikeEffectType.EliteEnemies, $"Elite enemies have {CAConfigData.EliteEnemyBaseDisplay}% +({CAConfigData.EliteEnemiesStackDisplay}% per stack) spawning, having {100}% more health and contact damage" },
-        { RogueLikeEffectType.RespawnBoss, $"Bosses will go back to full HP the first time they are killed" },
-        { RogueLikeEffectType.Misfire, $"{CAConfigData.MisfireBaseDisplay}% chance (+{CAConfigData.MisfirePerStackDisplay}% per stack) for your attack deal {1} damage" },
-        { RogueLikeEffectType.GravFlip, $"Gravity has a {CAConfigData.GravFlipDisplay}% chance to flip for {CAConfigData.GravFlipDurationDisplay} seconds when taking damage" },
-        { RogueLikeEffectType.DebuffOnHit, $"{CAConfigData.OnHitDebuffDisplay}% chance to gain a random debuff upon being hit for {CAConfigData.OnHitDebuffDurationDisplay} seconds" }, //Not working
-        { RogueLikeEffectType.ScreenFade, $"Your screen will fade to black for {CAConfigData.ScreenFadeDisplay} (cd {CAConfigData.ScreenFadeCDDisplay} seconds )when below 1/2 hp" },
-        { RogueLikeEffectType.LoseMoneyOnHit, $"{CAConfigData.LoseMoneyChanceDisplay}% chance to drop 10% of your gold on hit" },
-        { RogueLikeEffectType.StopMinimapDiscovery, $"The mini map will no longer reveal new areas" },
+        { RogueLikeEffectType.InfiniteEnemyPierce, _ => "You have insulted Artemis, she now grants enemy projectiles infinite pierce, even through blocks" },
+        { RogueLikeEffectType.AdditionalManaCostPercent, stacks => $"Your mana costs are increased by {Percent(CAConfigData.ExtraManaCostDisplay, stacks)}" },
+        { RogueLikeEffectType.HurtFriendlies, _ => "Lose all empathy, your attacks now hit friendly npcs" },
+        { RogueLikeEffectType.IncreaseEnemyHp, stacks => $"Enemies gain {Percent(CAConfigData.BulkUpHpDisplay, stacks)} more hp ({CAConfigData.BulkUpHpDisplay * stacks / 2:0.##}% for bosses)" },
+        { RogueLikeEffectType.FlammablePlayer, _ => $"Enemies have learned the ways of the underworlds, their attack will set you on fire for {CAConfigData.BurningRageDPSDisplay} hp/s for {CAConfigData.BurningRageDurationDisplay} seconds" },
+        { RogueLikeEffectType.FasterInfection, _ => $"Infection spreads {CAConfigData.FasterInfectionDisplay}% faster in hardmode" },
+        { RogueLikeEffectType.HardmodeEnemies, _ => $"On death enemies have a {CAConfigData.HardmodeEnemyDisplay}% to spawn a random non event hardmode energy" },
+        { RogueLikeEffectType.OneHpBoss, _ => $"Set your current hp to {1} when you a boss spawns" },
+        { RogueLikeEffectType.EliteEnemies, stacks => $"Elite enemies have a {Math.Min(CAConfigData.EliteEnemyBaseDisplay + CAConfigData.EliteEnemiesStackDisplay * (stacks - 1), 100f):0.##}% (+{CAConfigData.EliteEnemiesStackDisplay}% per stack) chance of spawning, having {100}% more health and contact damage" },
+        { RogueLikeEffectType.RespawnBoss, _ => "Bosses will go back to full HP the first time they are killed" },
+        { RogueLikeEffectType.Misfire, stacks => $"{Math.Min(CAConfigData.MisfireBaseDisplay + CAConfigData.MisfirePerStackDisplay * stacks, 100f):0.##}% chance (+{CAConfigData.MisfirePerStackDisplay}% per stack) for your attack to deal {1} damage" },
+        { RogueLikeEffectType.GravFlip, stacks => $"Gravity has a {Chance(CAConfigData.GravFlipDisplay, stacks)} chance to flip for {CAConfigData.GravFlipDurationDisplay} seconds when taking damage" },
+        { RogueLikeEffectType.DebuffOnHit, stacks => $"{Chance(CAConfigData.OnHitDebuffDisplay, stacks)} chance to gain a random debuff upon being hit for {CAConfigData.OnHitDebuffDurationDisplay} seconds" },
+        { RogueLikeEffectType.ScreenFade, _ => $"Your screen will fade to black for {CAConfigData.ScreenFadeDisplay} (cd {CAConfigData.ScreenFadeCDDisplay} seconds) when below 1/2 hp" },
+        { RogueLikeEffectType.LoseMoneyOnHit, stacks => $"{Chance(CAConfigData.LoseMoneyChanceDisplay, stacks)} chance to drop 10% of your gold on hit" },
+        { RogueLikeEffectType.StopMinimapDiscovery, _ => "The mini map will no longer reveal new areas until the next new boss is killed" },
+        { RogueLikeEffectType.Frail, stacks => $"You have {Shrinking(CAConfigData.FrailDisplay, stacks)} less max health" },
+        { RogueLikeEffectType.RustyArmor, stacks => $"You have {Total(CAConfigData.RustyArmorAmount, stacks)} less defense" },
+        { RogueLikeEffectType.HeavyBoots, stacks => $"You move {Shrinking(CAConfigData.HeavyBootsDisplay, stacks)} slower" },
+        { RogueLikeEffectType.Blunted, stacks => $"You deal {Shrinking(CAConfigData.BluntedDisplay, stacks)} less damage" },
+        { RogueLikeEffectType.BadMedicine, stacks => $"Your healing potion cooldown is {Total(CAConfigData.BadMedicineAmount, stacks)} seconds longer" },
+        { RogueLikeEffectType.BadReputation, stacks => $"Shops charge you {Percent(CAConfigData.BadReputationDisplay, stacks)} more" },
+        { RogueLikeEffectType.CrackedGuard, stacks => $"You are invincible for {Shrinking(CAConfigData.CrackedGuardDisplay, stacks)} less time after a hit" },
+        { RogueLikeEffectType.Jinxed, stacks => $"Decrease luck by {Total(CAConfigData.JinxedAmount, stacks)}" },
+        { RogueLikeEffectType.SharpClaws, stacks => $"Enemies deal {Percent(CAConfigData.SharpClawsDisplay, stacks)} more damage" },
+        { RogueLikeEffectType.Crowded, stacks => $"Enemies spawn {Percent(CAConfigData.CrowdedDisplay, stacks)} more often" },
+        { RogueLikeEffectType.Hardened, stacks => $"Enemies gain {Total(CAConfigData.HardenedAmount, stacks)} defense" },
+        { RogueLikeEffectType.BossPride, stacks => $"Bosses take {Shrinking(CAConfigData.BossPrideDisplay, stacks)} less damage" },
 
         #endregion
 
 
         #region Other
 
-        { RogueLikeEffectType.Debug, "There isn't 5 valid powers, shouldn't happen" },
-        { RogueLikeEffectType.Size, "Big no no if you see this" }
+        { RogueLikeEffectType.Debug, _ => "There isn't 5 valid powers, shouldn't happen" },
+        { RogueLikeEffectType.Size, _ => "Big no no if you see this" },
 
         #endregion
 
     };
 
-    public static void UpdateEffectText()
+    public static IEnumerable<T> SortByRarity<T>(IEnumerable<T> items, Func<T, EffectDefinition> getEffect)
     {
-        #region Common
+        return items.OrderBy(item => getEffect(item).Rarity).ThenBy(item => EffectNames[getEffect(item).EffectType]);
+    }
 
-        EffectText[RogueLikeEffectType.BonusFlatHealth] = $"Adds {CAConfigData.FlatHealthAmount} max HP";
-        EffectText[RogueLikeEffectType.ExtraSummonSlot] = "Provides an additional summon slot";
-        EffectText[RogueLikeEffectType.ExtraLuck] = $"Increase luck by {CAConfigData.ExtraLuckAmount}";
-        EffectText[RogueLikeEffectType.CheaperShops] = $"Decrease shop prices by {CAConfigData.CheaperShopsDisplay}%";
-        EffectText[RogueLikeEffectType.HealthRegen] = $"Increases health regen by {CAConfigData.HealthRegenDisplay}";
-        EffectText[RogueLikeEffectType.ManaRegen] = $"Increases mana regen by {CAConfigData.ManaRegenDisplay} ";
-        EffectText[RogueLikeEffectType.DamageBoostMelee] = $"Increase melee damage by {5}%";
-        EffectText[RogueLikeEffectType.DamageBoostRanged] = $"Increase ranged damage by {5}%";
-        EffectText[RogueLikeEffectType.DamageBoostMagic] = $"Increase magic damage by {5}%";
-        EffectText[RogueLikeEffectType.DamageBoostSummon] = $"Increase summon damage by {5}%";
-        EffectText[RogueLikeEffectType.Knockback] = $"Increase knockback by {CAConfigData.KnockbackDisplay}%";
-        EffectText[RogueLikeEffectType.FasterMining] = $"Allows you to mine {CAConfigData.MineSpeedDisplay}% faster";
-        EffectText[RogueLikeEffectType.FasterPlacing] = $"Allows you to place blocks {CAConfigData.PlaceSpeedDisplay}% faster";
-        EffectText[RogueLikeEffectType.FishingPower] = $"Adds {CAConfigData.FishingPowerDisplay} fishing power";
-        EffectText[RogueLikeEffectType.MoreLures] = "Provides an extra lure when fishing";
+    public static string GetEffectText(RogueLikeEffectType type, int stacks = 1)
+    {
+        return EffectText.TryGetValue(type, out Func<int, string> getText) ? getText(stacks) : "Text body not found";
+    }
 
-        #endregion
+    // Vanilla scales natural regen by max health, and 2 regen is 1 health per second
+    static float GetHealPerSecond(int stacks)
+    {
+        Player player = Main.LocalPlayer;
+        float regen = CAConfigData.HealthRegenAmount * stacks * (player.statLifeMax2 / 400f * 0.85f + 0.15f);
+        return MathF.Round(player.HasEffect(RogueLikeEffectType.DoubleLifeAndRegen) ? regen * 2f : regen) / 2f;
+    }
 
-        #region Uncommon
+    static string Total(float perStack, int stacks) => FormatStacks(perStack * stacks, perStack, stacks, "");
 
-        EffectText[RogueLikeEffectType.FlammableMobs] = $"Attacks set mobs on fire for {CAConfigData.IfritDpsDisplay} hp/s of damage for {CAConfigData.IfritDurationDisplay} seconds";
-        EffectText[RogueLikeEffectType.BonusPercentHealth] = $"Gain {CAConfigData.PercentHealthDisplay}% more health";
-        EffectText[RogueLikeEffectType.GuaranteeEpic] = "Your next reward options are all epic";
-        EffectText[RogueLikeEffectType.FasterSummons] = $"Your summons move and fire {CAConfigData.FasterSummonMSDisplay}% faster";
-        EffectText[RogueLikeEffectType.RandomPermBuff] = "Gain a random potion buff permanently";
-        EffectText[RogueLikeEffectType.Endurance] = $"Gain {CAConfigData.EnduranceDisplay}% damage reduction";
-        EffectText[RogueLikeEffectType.Movespeed] = $"Gain {CAConfigData.MovespeedDisplay}% movespeed";
-        EffectText[RogueLikeEffectType.RicherEnemies] = $"Enemies drop {CAConfigData.ExtraCoinPercentDisplay}% more coins";
-        EffectText[RogueLikeEffectType.LongerBuffs] = $"Buffs last {CAConfigData.BuffDurationDisplay}% longer";
+    static string Percent(float perStack, int stacks) => FormatStacks(perStack * stacks, perStack, stacks, "%");
 
-        #endregion
+    static string Chance(float perStack, int stacks) => FormatStacks(Math.Min(perStack * stacks, 100f), perStack, stacks, "%");
 
-        #region Rare
+    static string Shrinking(float perStack, int stacks) => FormatStacks(100f - 100f * MathF.Pow(1f - perStack / 100f, stacks), perStack, stacks, "%");
 
-        EffectText[RogueLikeEffectType.InstaKill] = $"{CAConfigData.InstaKillDisplay}% chance to instakill a non boss";
-        EffectText[RogueLikeEffectType.ExtraRerolls] = $"Gain {3} rerolls";
-        EffectText[RogueLikeEffectType.GainMoney] = $"Gain between {CAConfigData.FlatMoneyMinDisplay} silver and {CAConfigData.FlatMoneyMaxDisplay} platinum";
-        EffectText[RogueLikeEffectType.ExtraCraft] = $"5% chance to get an extra item when crafting";
-        EffectText[RogueLikeEffectType.FreeLightPet] = "Gives you a permanent free pet that generates a lot of light";
-        EffectText[RogueLikeEffectType.TurretPet] = "Gives you a flying drone that shoots enemies";
-        EffectText[RogueLikeEffectType.HealAbility] = $"Active ability that heals you and nearby allies for {CAConfigData.HealAbilityDisplay}hp (cd {CAConfigData.HealAbilityCdDisplay} seconds)";
-        EffectText[RogueLikeEffectType.DamageBoostAll] = $"Gives a {CAConfigData.AllDamageBoostDisplay}% damage boost to all damage";
-        EffectText[RogueLikeEffectType.ExtraChoice] = $"Gain a {5}th choice for future rewards";
-        EffectText[RogueLikeEffectType.GroundMount] = "Gain a toggleable permanent mount";
-
-        #endregion
-
-        #region Epic
-
-        EffectText[RogueLikeEffectType.SlowEnemiesOnHit] = $"Attacks slow enemies by {CAConfigData.ShivaSlowDisplay}% for {CAConfigData.ShivaDurationDisplay} seconds";
-        EffectText[RogueLikeEffectType.GlassPlayer] = $"Increases all damage by {CAConfigData.GlassPlayerDamageDisplay}% but reduces health to {CAConfigData.GlassPlayerMaxHealthDisplay}%";
-        EffectText[RogueLikeEffectType.Swarm] = $"When one enemy would spawn {CAConfigData.SwarmSpawnDisplay} spawn instead but have {CAConfigData.SwarmHealthDisplay}% health";
-        EffectText[RogueLikeEffectType.DoubleJumpAndFall] = $"Double your amount of jumps but increase fall damage by {CAConfigData.FallDamageDisplay}%";
-        EffectText[RogueLikeEffectType.ThreeCommons] = $"Gain {3} random common talents";
-        EffectText[RogueLikeEffectType.DoubleOres] = "All ores drop double the amount";
-        EffectText[RogueLikeEffectType.OopsAllLegendaries] = "Your next reward will all be legendaries";
-        EffectText[RogueLikeEffectType.SharedHealth] = "Combine all players health, but everyone takes damage together";
-        EffectText[RogueLikeEffectType.AlwaysRegenMana] = "Mana regen even when casting";
-        EffectText[RogueLikeEffectType.ConvertDeadEnemies] = "10% chance for any enemies you kill to come back as shades (Probably too ambitious)";
-        EffectText[RogueLikeEffectType.FlyingMount] = "Gain a toggleable flying mount";
-
-        #endregion
-
-        #region Legendary
-
-        EffectText[RogueLikeEffectType.GodNpcs] = "Town npcs are immune to damage and have greatly increased attack speed and health";
-        EffectText[RogueLikeEffectType.GravityControl] = "Gain the ability to toggle the direction of gravity";
-        EffectText[RogueLikeEffectType.InfiniteAmmo] = "Gives all projectiles infinite ammo";
-        EffectText[RogueLikeEffectType.InfinitePierce] = "Gives all projectiles infinite pierce";
-        EffectText[RogueLikeEffectType.RandomOfEachNonlegendary] = $"Gain {2} Commons, {2} uncommons, {2} rares and {2} epics";
-        EffectText[RogueLikeEffectType.Teleport] = $"Teleport to your mouse locations on a hotkey (cd {CAConfigData.TeleportCdDisplay} seconds)";
-        EffectText[RogueLikeEffectType.DoubleLifeAndRegen] = "Doubles max life and life regen";
-        EffectText[RogueLikeEffectType.BillionaireEnemies] = "No effect text yet";
-        EffectText[RogueLikeEffectType.SecondLife] = "Once per in game day heal to full if you were to die";
-        EffectText[RogueLikeEffectType.InfiniteConsumables] = "Consumables are no longer consumed";
-        EffectText[RogueLikeEffectType.DoubleSummonCount] = "Gain double pet summons";
-
-        #endregion
-
-        #region Curse
-
-        EffectText[RogueLikeEffectType.InfiniteEnemyPierce] = "You have insulted Artemis, she now grants enemy projectiles with infinite pierce";
-        EffectText[RogueLikeEffectType.AdditionalManaCostPercent] = $"Your mana costs are increased by {CAConfigData.ExtraManaCostDisplay}%";
-        EffectText[RogueLikeEffectType.HurtFriendlies] = "Lose all empathy, your attacks now hit friendly npcs";
-        EffectText[RogueLikeEffectType.IncreaseEnemyHp] = $"Enemies gain {CAConfigData.BulkUpHpDisplay}% more hp ({CAConfigData.BulkUpHpDisplay / 2}% for bosses)";
-        EffectText[RogueLikeEffectType.FlammablePlayer] = $"Enemies have learned the ways of the underworlds, their attack will set you on fire for {CAConfigData.BurningRageDPSDisplay} hp/s for {CAConfigData.BurningRageDurationDisplay} seconds";
-        EffectText[RogueLikeEffectType.FasterInfection] = $"Infection spreads {CAConfigData.FasterInfectionDisplay}% faster in hardmode";
-        EffectText[RogueLikeEffectType.HardmodeEnemies] = $"On death enemies have a {CAConfigData.HardmodeEnemyDisplay}% to spawn a random non event hardmode energy";
-        EffectText[RogueLikeEffectType.OneHpBoss] = $"Set your current hp to {1} when you a boss spawns";
-        EffectText[RogueLikeEffectType.EliteEnemies] = $"Elite enemies have {CAConfigData.EliteEnemyBaseDisplay}% +({CAConfigData.EliteEnemiesStackDisplay}% per stack) spawning, having {100}% more health and contact damage";
-        EffectText[RogueLikeEffectType.RespawnBoss] = "Bosses will go back to full HP the first time they are killed";
-        EffectText[RogueLikeEffectType.Misfire] = $"{CAConfigData.MisfireBaseDisplay}% chance (+{CAConfigData.MisfirePerStackDisplay}% per stack) for your attack deal {1} damage";
-        EffectText[RogueLikeEffectType.GravFlip] = $"Gravity has a {CAConfigData.GravFlipDisplay}% chance to flip for {CAConfigData.GravFlipDurationDisplay} seconds when taking damage";
-        EffectText[RogueLikeEffectType.DebuffOnHit] = $"{CAConfigData.OnHitDebuffDisplay}% chance to gain a random debuff upon being hit for {CAConfigData.OnHitDebuffDurationDisplay} seconds";
-        EffectText[RogueLikeEffectType.ScreenFade] = $"Your screen will fade to black for {CAConfigData.ScreenFadeDisplay} (cd {CAConfigData.ScreenFadeCDDisplay} seconds) when below 1/2 hp";
-        EffectText[RogueLikeEffectType.LoseMoneyOnHit] = $"{CAConfigData.LoseMoneyChanceDisplay}% chance to drop 10% of your gold on hit";
-        EffectText[RogueLikeEffectType.StopMinimapDiscovery] = "The mini map will no longer reveal new areas";
-
-    #endregion
-}
-
-
+    static string FormatStacks(float total, float perStack, int stacks, string unit)
+    {
+        return $"{total:0.##}{unit}" + (stacks > 1 ? $" ({perStack:0.##}{unit} per stack)" : "");
+    }
 
     static EffectLibrary()
     {
@@ -926,123 +1024,77 @@ public static class EffectLibrary
     }
 
 
-    public static List<EffectDefinition> GetRandomEffect(HashSet<RogueLikeEffectType> exclusionList, RewardType rewardType, EffectRarity r = EffectRarity.Common,
-        int count = 1)
+    // Rolls every card separately. May return fewer than count if there aren't enough effects left.
+    // offered can't be rolled again, avoided is only rolled when there is nothing else (the cards that were just rerolled)
+    public static List<EffectDefinition> RollOffer(RewardType rewardType, EffectRarity minRarity, int count, Func<EffectDefinition, bool> isAvailable,
+        UnifiedRandom rand, IEnumerable<RogueLikeEffectType> offered = null, IEnumerable<RogueLikeEffectType> avoided = null, bool canUpgrade = true)
     {
-        List<EffectDefinition> effectPool;
-        List<EffectDefinition> randomEffects;
-        switch (rewardType)
+        HashSet<RogueLikeEffectType> taken = new(offered ?? Enumerable.Empty<RogueLikeEffectType>());
+        HashSet<RogueLikeEffectType> avoid = new(avoided ?? Enumerable.Empty<RogueLikeEffectType>());
+        List<EffectDefinition> pool = GetPool(rewardType).Where(isAvailable).ToList();
+        List<EffectDefinition> offer = new();
+        for (int i = 0; i < count; i++)
         {
-            case RewardType.Curse:
-                effectPool = NegativeEffects.Where(e => e.Rarity == EffectRarity.Debuff).ToList();
-                if (exclusionList != null)
-                {
-                    effectPool = effectPool.Where(e => !exclusionList.Contains(e.EffectType)).ToList();
-                }
-                while (effectPool.Count < 5)
-                {
-                    Main.NewText("Could not fine enough available curses");
-                    effectPool.Add(Debug);
-                }
-                randomEffects = new List<EffectDefinition>();
-                if (effectPool.Count == 0)
-                    return randomEffects;
-                break;
-            case RewardType.Talent:
-                EffectRarity rarity;
-                if (r == EffectRarity.Common)
-                {
-                    rarity = GetRandomRarity();
-                }
-                else
-                {
-                    rarity = r;
-                }
-
-                //Maybe precompute a list of a thing of each rarity
-                effectPool = PositiveEffects.Where(e => e.Rarity == rarity).ToList();
-                if (exclusionList != null && exclusionList.Count > 0)
-                {
-                    effectPool = effectPool.Where(e => !exclusionList.Contains(e.EffectType)).ToList();
-                }
-                if (effectPool.Count < 5)
-                {
-                    while (effectPool.Count < 5)
-                    {
-                        effectPool.Add(Debug);
-                        Main.NewText($"Could not fine enough available talents of {rarity}");
-                    }
-
-                }
-                randomEffects = new List<EffectDefinition>();
-
-                if (effectPool.Count == 0)
-                    return randomEffects;
-                break;
-            default:
-                throw new Exception("Bad Reward Type");
-                break;
-
-        }
-        //TODO only randomly shuffle first count amount i guess
-        // Shuffle  (Fisher–Yates)
-        for (int i = effectPool.Count - 1; i > 0; i--)
-        {
-            int j = Main.rand.Next(i + 1);
-            // Special c# swap some as xor swap
-            (effectPool[i], effectPool[j]) = (effectPool[j], effectPool[i]);
-        }
-        // Take as many as we can, but not more than exist
-        int take = Math.Min(count, effectPool.Count);
-        for (int i = 0; i < take; i++)
-        {
-            randomEffects.Add(effectPool[i]);
-        }
-        return randomEffects;
-    }
-
-    static EffectRarity GetRandomRarity(EffectRarity startRarity = EffectRarity.Common)
-    {
-        EffectRarity currentRarity = startRarity;
-        while (currentRarity < EffectRarity.Legendary)
-        {
-            int roll = Main.rand.Next(0, 101);
-            if (UpgradeChances[(int)currentRarity] < roll)
+            List<EffectDefinition> available = pool.Where(e => !taken.Contains(e.EffectType)).ToList();
+            EffectDefinition card = rewardType == RewardType.Talent
+                ? RollTalent(available, avoid, canUpgrade ? GetRandomRarity(rand, minRarity) : minRarity, rand)
+                : PickRandom(available, avoid, rand);
+            if (card == null)
             {
                 break;
             }
+            taken.Add(card.EffectType);
+            offer.Add(card);
+        }
+        return offer;
+    }
+
+    public static EffectDefinition GetRandomTalent(EffectRarity rarity, Func<EffectDefinition, bool> isAvailable, UnifiedRandom rand)
+    {
+        List<EffectDefinition> talents = GetPool(RewardType.Talent).Where(e => e.Rarity == rarity && isAvailable(e)).ToList();
+        return talents.Count == 0 ? null : talents[rand.Next(talents.Count)];
+    }
+
+    static IEnumerable<EffectDefinition> GetPool(RewardType rewardType)
+    {
+        return rewardType switch {
+            RewardType.Talent => PositiveEffects.Where(e => e.Rarity <= EffectRarity.Legendary),
+            RewardType.Curse => NegativeEffects,
+            _ => throw new ArgumentOutOfRangeException(nameof(rewardType))
+        };
+    }
+
+    // Falls back to lower rarities when a rarity has run out, and only then to higher ones
+    static EffectDefinition RollTalent(List<EffectDefinition> available, HashSet<RogueLikeEffectType> avoid, EffectRarity rarity, UnifiedRandom rand)
+    {
+        for (int r = (int)rarity; r >= (int)EffectRarity.Common; r--)
+        {
+            EffectDefinition card = PickRandom(available.Where(e => e.Rarity == (EffectRarity)r).ToList(), avoid, rand);
+            if (card != null)
+            {
+                return card;
+            }
+        }
+        return PickRandom(available, avoid, rand);
+    }
+
+    static EffectDefinition PickRandom(List<EffectDefinition> candidates, HashSet<RogueLikeEffectType> avoid, UnifiedRandom rand)
+    {
+        List<EffectDefinition> preferred = candidates.Where(e => !avoid.Contains(e.EffectType)).ToList();
+        if (preferred.Count > 0)
+        {
+            candidates = preferred;
+        }
+        return candidates.Count == 0 ? null : candidates[rand.Next(candidates.Count)];
+    }
+
+    static EffectRarity GetRandomRarity(UnifiedRandom rand, EffectRarity startRarity)
+    {
+        EffectRarity currentRarity = startRarity;
+        while (currentRarity < EffectRarity.Legendary && rand.Next(100) < UpgradeChances[(int)currentRarity])
+        {
             currentRarity++;
         }
         return currentRarity;
-    }
-
-    public static List<EffectDefinition> GetRandomPositiveEffectsOfRarity(EffectRarity rarity, List<EffectDefinition> exclusionList, int count = 1)
-    {
-        List<EffectDefinition> posEffectsPool = PositiveEffects.Where(e => e.Rarity == rarity).ToList();
-
-        if (posEffectsPool.Count < 5)
-        {
-            posEffectsPool = new List<EffectDefinition>(PositiveEffects);
-        }
-        var randomEffects = new List<EffectDefinition>(count);
-
-        if (posEffectsPool.Count == 0)
-            return randomEffects;
-
-        // Shuffle  (Fisher–Yates)
-        for (int i = posEffectsPool.Count - 1; i > 0; i--)
-        {
-            int j = Main.rand.Next(i + 1);
-            // Special c# swap some as xor swap
-            (posEffectsPool[i], posEffectsPool[j]) = (posEffectsPool[j], posEffectsPool[i]);
-        }
-
-        // Take as many as we can, but not more than exist
-        int take = Math.Min(count, posEffectsPool.Count);
-        for (int i = 0; i < take; i++)
-        {
-            randomEffects.Add(posEffectsPool[i]);
-        }
-        return randomEffects;
     }
 }

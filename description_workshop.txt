@@ -1,21 +1,59 @@
-Cursed Ascension is a roguelike mod inspired by Starcraft 2 roguelike custom campaigns by Amith and the would you rather mod.
-In this mode after defeating a boss you will be given a choice permanent buffs.
-After which you will be forced to choose one curses per difficulty of the world (Classic = 1,Expert = 2, Master = 3).
-[hr][/hr]
-Example buffs: 
+[h1]Cursed Ascension[/h1]
+A roguelike mod for Terraria. Every new boss makes you stronger, and makes the world nastier.
+
+Beat a boss for the first time and you choose a permanent talent. Then you have to choose your curses.
+
+[h2]How it works[/h2]
 [list]
-	Common: 10% more health (stackable)
-	Uncommon: Gain random potion buff permanently
-	Rare: Chance to craft 2 when crafting an item
-	Epic: Double ore drops
-	Legendary: Gain infinite ammo
+[*]You start each world with a free talent.
+[*]Every new boss gives you one talent and 1 curse in Classic, 2 in Expert or 3 in Master.
+[*]You pick from 4 cards each time. You start with 10 rerolls and 5 bans, and get 5 more bans in Hardmode.
+[*]Later bosses guarantee rarer talents, and most bosses offer a special talent of their own.
+[*]Many talents and curses stack, so builds keep growing all run.
 [/list]
-[hr][/hr] 
-Example curses: 
+
+[h2]More ways to earn talents[/h2]
 [list]
-	Increase enemy damage
-	Killing an enemy has a chance to spawn a random hardmode mob
-	Increase all mana costs by 20% per stack
-	Bosses revive one time
-	Your minimap no longer updates
+[*][b]Side quests:[/b] hunt enemies, gather items, catch fish or visit biomes between bosses.
+[*][b]Boss challenges:[/b] win fast, take few hits, skip healing potions or use one damage type for an extra talent.
+[*][b]Events:[/b] beat the Goblin Army, Old One's Army, Pirates, Martians, Pumpkin Moon or Frost Moon for the first time.
 [/list]
+
+[h2]Example talents[/h2]
+[list]
+[*][b]Common:[/b] Gain 4 defense
+[*][b]Uncommon:[/b] Gain a random potion buff permanently
+[*][b]Rare:[/b] A flying drone that shoots enemies
+[*][b]Epic:[/b] Enemies you kill can come back as shades that fight for you
+[*][b]Legendary:[/b] Infinite ammo
+[*][b]Boss:[/b] Taking damage spawns a clone that draws aggro then explodes
+[/list]
+
+[h2]Example curses[/h2]
+[list]
+[*]Increased mana costs
+[*]Elite enemies can spawn with double health, damage and size
+[*]Bosses respawn the first time you kill them
+[*]Taking damage can temporarily flip gravity
+[*]Your map is blacked out until you beat the next new boss
+[/list]
+
+[h2]Multiplayer and other mods[/h2]
+[list]
+[*]Works in multiplayer. Everyone picks their own talents and curses, but some affect the whole world.
+[*]Bosses from other mods give rewards too, and Boss Checklist is used for the boss order if you have it.
+[*]Can be added to an existing world, with rewards and curses for the bosses you have already beaten.
+[*]Most numbers can be changed in the config.
+[/list]
+
+[h2]Default keys[/h2]
+[list]
+[*][b]K:[/b] Open rewards
+[*][b]V:[/b] Heal ability
+[*][b]C:[/b] Teleport
+[*][b]N:[/b] Ground mount
+[*][b]L:[/b] Flying mount
+[*]Hold Alt and drag to move the buttons and the quest list
+[/list]
+
+Inspired by Amith's StarCraft 2 roguelike custom campaigns and the Would You Rather mod.

@@ -1,3 +1,6 @@
-displayName = Cursed Ascension Roguelike
+displayName = Cursed Ascension Roguelike (Beta)
 author = Batzpup
-version = 0.1
+version = 0.5
+hideCode = true
+hideResources = true
+includeSource = false

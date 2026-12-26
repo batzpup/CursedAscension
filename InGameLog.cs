@@ -17,11 +17,21 @@ public static class InGameLog
 {
     public static LogLevel CurrentLogLevel = LogLevel.info;
 
+    static void Print(string text)
+    {
+        if (Main.dedServ)
+        {
+            TMLLog.Info(text);
+            return;
+        }
+        Main.NewText(text);
+    }
+
     public static void Write(string text, LogLevel logLevel = LogLevel.info)
     {
         if (logLevel <= CurrentLogLevel)
         {
-            Main.NewText(text);
+            Print(text);
         }
     }
 
@@ -29,7 +39,7 @@ public static class InGameLog
     {
         if (CurrentLogLevel <= LogLevel.debug)
         {
-            Main.NewText(text);
+            Print(text);
         }
     }
 
@@ -37,7 +47,7 @@ public static class InGameLog
     {
         if (CurrentLogLevel <= LogLevel.info)
         {
-            Main.NewText(text);
+            Print(text);
         }
     }
 
@@ -45,7 +55,7 @@ public static class InGameLog
     {
         if (CurrentLogLevel <= LogLevel.warning)
         {
-            Main.NewText(text);
+            Print(text);
         }
     }
 }

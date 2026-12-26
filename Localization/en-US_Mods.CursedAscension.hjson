@@ -27,6 +27,8 @@ Configs: {
 			Rare: Rare Header
 			Epic: Epic Header
 			Legendary: Legendary Header
+			Bosses: Bosses Header
+			Events: Events Header
 			Curses: Curses Header
 		}
 
@@ -35,6 +37,241 @@ Configs: {
 		ShivaSlowAmountPercentage: {
 			Label: Shiva Slow Amount Percentage
 			Tooltip: ""
+		}
+
+		LongArmsAmount: {
+			Label: Melee Size (%)
+			Tooltip: Used by Long arms
+		}
+
+		HighVelocityAmount: {
+			Label: Ranged Projectile Speed (%)
+			Tooltip: Used by High velocity
+		}
+
+		ThriftyCasterAmount: {
+			Label: Mana Cost Reduction (%)
+			Tooltip: Used by Thrifty caster
+		}
+
+		LongWhipAmount: {
+			Label: Whip Range (%)
+			Tooltip: Used by Long whip
+		}
+
+		KeenEyeAmount: {
+			Label: Crit Chance (%)
+			Tooltip: Used by Keen eye
+		}
+
+		TurtleShellAmount: {
+			Label: Bonus Defense
+			Tooltip: Used by Turtle shell
+		}
+
+		SharpEdgesAmount: {
+			Label: Armor Penetration
+			Tooltip: Used by Sharp edges
+		}
+
+		FrenzyAmount: {
+			Label: Melee Attack Speed (%)
+			Tooltip: Used by Frenzy
+		}
+
+		RapidFireAmount: {
+			Label: Ranged Attack Speed (%)
+			Tooltip: Used by Rapid fire
+		}
+
+		QuickCastAmount: {
+			Label: Magic Attack Speed (%)
+			Tooltip: Used by Quick cast
+		}
+
+		FocusFireAmount: {
+			Label: Whip Tag Damage
+			Tooltip: Used by Focus fire
+		}
+
+		BloodthirstAmount: {
+			Label: Melee Lifesteal (%)
+			Tooltip: Used by Bloodthirst
+		}
+
+		BloodthirstMaxHealAmount: {
+			Label: Max Lifesteal Per Second
+			Tooltip: Used by Bloodthirst
+		}
+
+		SharpshooterAmount: {
+			Label: Distant Ranged Damage (%)
+			Tooltip: Used by Sharpshooter
+		}
+
+		SharpshooterRangeAmount: {
+			Label: Minimum Distance (tiles)
+			Tooltip: Used by Sharpshooter
+		}
+
+		ArcaneStockpileAmount: {
+			Label: Magic Damage (%)
+			Tooltip: Used by Arcane stockpile
+		}
+
+		ArcaneStockpileManaAmount: {
+			Label: Max Mana Needed
+			Tooltip: Used by Arcane stockpile
+		}
+
+		BrutalCritsAmount: {
+			Label: Crit Damage (%)
+			Tooltip: Used by Brutal crits
+		}
+
+		ExecutionerAmount: {
+			Label: Execution Damage (%)
+			Tooltip: Used by Executioner
+		}
+
+		ExecutionerHealthAmount: {
+			Label: Enemy Health (%)
+			Tooltip: Used by Executioner
+		}
+
+		RicochetRangeAmount: {
+			Label: Bounce Range (tiles)
+			Tooltip: Used by Ricochet
+		}
+
+		ChainSparkAmount: {
+			Label: Arc Damage (%)
+			Tooltip: Used by Chain spark
+		}
+
+		ChainSparkRangeAmount: {
+			Label: Arc Range (tiles)
+			Tooltip: Used by Chain spark
+		}
+
+		PackTacticsAmount: {
+			Label: Damage Per Minion Slot (%)
+			Tooltip: Used by Pack tactics
+		}
+
+		EchoStrikeAmount: {
+			Label: Second Hit Chance (%)
+			Tooltip: Used by Echo strike
+		}
+
+		OverkillAmount: {
+			Label: Excess Damage (%)
+			Tooltip: Used by Overkill
+		}
+
+		OverkillRangeAmount: {
+			Label: Range (tiles)
+			Tooltip: Used by Overkill
+		}
+
+		BossHunterAmount: {
+			Label: Boss Damage (%)
+			Tooltip: Used by Boss hunter
+		}
+
+		FrailAmount: {
+			Label: Max Health Loss (%)
+			Tooltip: Used by Frail
+		}
+
+		RustyArmorAmount: {
+			Label: Defense Loss
+			Tooltip: Used by Rusty armour
+		}
+
+		HeavyBootsAmount: {
+			Label: Movespeed Loss (%)
+			Tooltip: Used by Heavy boots
+		}
+
+		BluntedAmount: {
+			Label: Damage Loss (%)
+			Tooltip: Used by Blunted
+		}
+
+		BadMedicineAmount: {
+			Label: Potion Cooldown (seconds)
+			Tooltip: Used by Bad medicine
+		}
+
+		BadReputationAmount: {
+			Label: Shop Price Increase (%)
+			Tooltip: Used by Bad reputation
+		}
+
+		CrackedGuardAmount: {
+			Label: Invincibility Loss (%)
+			Tooltip: Used by Cracked guard
+		}
+
+		JinxedAmount: {
+			Label: Luck Loss
+			Tooltip: Used by Jinxed
+		}
+
+		SharpClawsAmount: {
+			Label: Enemy Damage (%)
+			Tooltip: Used by Sharp claws
+		}
+
+		CrowdedAmount: {
+			Label: Spawn Rate (%)
+			Tooltip: Used by Crowded
+		}
+
+		HardenedAmount: {
+			Label: Enemy Defense
+			Tooltip: Used by Hardened
+		}
+
+		BossPrideAmount: {
+			Label: Boss Damage Reduction (%)
+			Tooltip: Used by Boss's pride
+		}
+
+		FlatManaAmount: {
+			Label: Flat Mana Amount
+			Tooltip: Used by Mini mind
+		}
+
+		DroneDamage: {
+			Label: Drone Damage
+			Tooltip: Used by Drone strike
+		}
+
+		DroneShotsPerSecond: {
+			Label: Drone Shots Per Second
+			Tooltip: Used by Drone strike
+		}
+
+		CastingManaRegenAmount: {
+			Label: Casting Mana Regen (%)
+			Tooltip: Used by Spell slinger
+		}
+
+		ShadeChance: {
+			Label: Shade Chance (%)
+			Tooltip: Used by Shadow monarch
+		}
+
+		ShadeDurationSeconds: {
+			Label: Shade Duration (seconds)
+			Tooltip: Used by Shadow monarch
+		}
+
+		MaxShades: {
+			Label: Max Shades
+			Tooltip: Used by Shadow monarch
 		}
 
 		FlatHealthAmount: {
@@ -54,7 +291,7 @@ Configs: {
 
 		HealthRegenAmount: {
 			Label: Health Regen Amount
-			Tooltip: ""
+			Tooltip: Used by Adonis blood, 2 is 1 health per second at 400 max health and less below that
 		}
 
 		ManaRegenAmount: {
@@ -92,14 +329,9 @@ Configs: {
 			Tooltip: ""
 		}
 
-		FasterSummonMSAmount: {
-			Label: Faster Summon M S Amount
-			Tooltip: ""
-		}
-
-		FasterSummonASAmount: {
-			Label: Faster Summon A S Amount
-			Tooltip: ""
+		FasterSummonAmount: {
+			Label: Faster Summon Amount (%)
+			Tooltip: Used by Speedy pets
 		}
 
 		EnduranceAmount: {
@@ -110,6 +342,206 @@ Configs: {
 		MovespeedAmount: {
 			Label: Movespeed Amount
 			Tooltip: ""
+		}
+
+		CrazedFrenzyBoost: {
+			Label: Low Health Boost (%)
+			Tooltip: Used by Crazed Frenzy
+		}
+
+		MindGamesChance: {
+			Label: Dodge Chance (%)
+			Tooltip: Used by Mind Games
+		}
+
+		MindGamesConfuseSeconds: {
+			Label: Confuse Duration (seconds)
+			Tooltip: Used by Mind Games
+		}
+
+		MindGamesRange: {
+			Label: Confuse Range (tiles)
+			Tooltip: Used by Mind Games
+		}
+
+		AngryHiveBees: {
+			Label: Bees Per Hit
+			Tooltip: Used by Angry Hive
+		}
+
+		AngryHiveDamage: {
+			Label: Bee Damage
+			Tooltip: Used by Angry Hive
+		}
+
+		BoneGuardDamage: {
+			Label: Bone Hand Damage
+			Tooltip: Used by Bone Guard
+		}
+
+		ShadowHandsChance: {
+			Label: Shadow Hands Chance (%)
+			Tooltip: Used by Shadow Hands
+		}
+
+		ShadowHandsDurationSeconds: {
+			Label: Hold Duration (seconds)
+			Tooltip: Used by Shadow Hands
+		}
+
+		ShadowHandsDamage: {
+			Label: Shadow Hand Damage
+			Tooltip: Used by Shadow Hands
+		}
+
+		CrystalQuakeMinFall: {
+			Label: Minimum Fall (tiles)
+			Tooltip: Used by Crystal Quake
+		}
+
+		CrystalQuakeRange: {
+			Label: Wave Range (tiles)
+			Tooltip: Used by Crystal Quake
+		}
+
+		CrystalQuakeDamage: {
+			Label: Wave Damage
+			Tooltip: Used by Crystal Quake
+		}
+
+		TwinshotChance: {
+			Label: Second Projectile Chance (%)
+			Tooltip: Used by Twinshot
+		}
+
+		ProbeSwarmMaxProbes: {
+			Label: Max Probes
+			Tooltip: Used by Probe Swarm
+		}
+
+		ProbeSwarmDamage: {
+			Label: Probe Laser Damage
+			Tooltip: Used by Probe Swarm
+		}
+
+		ProbeSwarmShotsPerSecond: {
+			Label: Probe Shots Per Second
+			Tooltip: Used by Probe Swarm, for each probe
+		}
+
+		CrushingBlowCdSeconds: {
+			Label: Crushing Blow Cooldown (seconds)
+			Tooltip: Used by Crushing Blow
+		}
+
+		CrushingBlowMultiplier: {
+			Label: Crushing Blow Damage Multiplier
+			Tooltip: Used by Crushing Blow
+		}
+
+		RootedDamageBoost: {
+			Label: Hanging Damage Boost (%)
+			Tooltip: Used by Rooted
+		}
+
+		RootedRegen: {
+			Label: Hanging Health Regen (per second)
+			Tooltip: Used by Rooted
+		}
+
+		StormChaserBoost: {
+			Label: Wet Speed Boost (%)
+			Tooltip: Used by Storm Chaser
+		}
+
+		PrismaticBoltsChance: {
+			Label: Bolt Chance (%)
+			Tooltip: Used by Prismatic Bolts
+		}
+
+		PrismaticBoltsDamage: {
+			Label: Bolt Damage (% of the hit)
+			Tooltip: Used by Prismatic Bolts
+		}
+
+		DecoyCdSeconds: {
+			Label: Decoy Cooldown (seconds)
+			Tooltip: Used by Decoy
+		}
+
+		DecoyFuseSeconds: {
+			Label: Decoy Duration (seconds)
+			Tooltip: Used by Decoy
+		}
+
+		DecoyRange: {
+			Label: Decoy Explosion Range (tiles)
+			Tooltip: Used by Decoy
+		}
+
+		DecoyDamage: {
+			Label: Decoy Explosion Damage
+			Tooltip: Used by Decoy
+		}
+
+		ReforgeDiscount: {
+			Label: Reforge Discount (%)
+			Tooltip: Used by Master Tinkerer
+		}
+
+		ExtraSentrySlots: {
+			Label: Extra Sentry Slots
+			Tooltip: Used by Eternia's Garrison
+		}
+
+		SentryDamageBoost: {
+			Label: Sentry Damage Boost (%)
+			Tooltip: Used by Eternia's Garrison
+		}
+
+		PlunderCoinIncrease: {
+			Label: Extra Coins (%)
+			Tooltip: Used by Plunder
+		}
+
+		WitchingHourDamageBoost: {
+			Label: Night Damage Boost (%)
+			Tooltip: Used by Witching Hour
+		}
+
+		WitchingHourMovespeed: {
+			Label: Night Movespeed (%)
+			Tooltip: Used by Witching Hour
+		}
+
+		ColdSnapDurationSeconds: {
+			Label: Freeze Duration (seconds)
+			Tooltip: Used by Cold Snap
+		}
+
+		ColdSnapCdSeconds: {
+			Label: Freeze Cooldown (seconds)
+			Tooltip: Used by Cold Snap
+		}
+
+		ColdSnapRange: {
+			Label: Freeze Range (tiles)
+			Tooltip: Used by Cold Snap
+		}
+
+		TeslaShieldCdSeconds: {
+			Label: Shield Cooldown (seconds)
+			Tooltip: Used by Tesla Shield
+		}
+
+		TeslaShieldDamage: {
+			Label: Shock Damage
+			Tooltip: Used by Tesla Shield
+		}
+
+		TeslaShieldRange: {
+			Label: Shock Range (tiles)
+			Tooltip: Used by Tesla Shield
 		}
 
 		ExtraCoinPercentAmount: {
@@ -134,17 +566,17 @@ Configs: {
 
 		ExtraRerollAmount: {
 			Label: Extra Reroll Amount
-			Tooltip: ""
+			Tooltip: Rerolls gained per stack the first time each boss is killed
 		}
 
 		FlatMoneyMin: {
 			Label: Flat Money Min
-			Tooltip: ""
+			Tooltip: In copper coins, used by Stonks
 		}
 
 		FlatMoneyMax: {
 			Label: Flat Money Max
-			Tooltip: ""
+			Tooltip: In copper coins, used by Stonks
 		}
 
 		ExtraCraftChance: {
@@ -155,6 +587,11 @@ Configs: {
 		HealAbilityAmount: {
 			Label: Heal Ability Amount
 			Tooltip: ""
+		}
+
+		HealAbilityRange: {
+			Label: Heal Ability Range (tiles)
+			Tooltip: How far away allies can be healed in multiplayer
 		}
 
 		HealAbilityCdSeconds: {
@@ -272,6 +709,71 @@ Configs: {
 			Tooltip: ""
 		}
 
+		EnableCheatCommands: {
+			Label: Enable Cheat Commands
+			Tooltip: Allows the /add, /remove and /select commands
+		}
+
+		StartingRerolls: {
+			Label: Starting Rerolls
+			Tooltip: Rerolls each new world starts with
+		}
+
+		StartingBans: {
+			Label: Starting Bans
+			Tooltip: Bans each new world starts with
+		}
+
+		HardmodeBans: {
+			Label: Hardmode Bans
+			Tooltip: Extra bans gained when the world enters hardmode
+		}
+
+		CursesPerBoss: {
+			Label: Curses Per Boss
+			Tooltip: Curses gained the first time each boss is killed, -1 uses the world difficulty
+		}
+
+		CardsPerOffer: {
+			Label: Cards Per Offer
+			Tooltip: Choices shown for each talent or curse
+		}
+
+		ObjectivesPerBoss: {
+			Label: Side Objectives Per Boss
+			Tooltip: New side objectives after each new boss, unfinished ones stay active, 0 stops new ones
+		}
+
+		ObjectiveAmountPerPlayer: {
+			Label: Side Objective Amount Per Extra Player
+			Tooltip: How much more in percent to kill, gather or catch for each player online after the first, set when the objective is created
+		}
+
+		BossChallenges: {
+			Label: Boss Challenges
+			Tooltip: Gives each new boss an optional challenge that rewards an extra talent
+		}
+
+		WorldCurseTurns: {
+			Label: Take Turns With World Curses
+			Tooltip: Only one player per boss can be offered world curses, off means everyone can be offered them at random
+		}
+
+		CatchUpRewards: {
+			Label: Catch Up Rewards
+			Tooltip: Gives the rewards and curses for bosses and events that were beaten before the mod could track them
+		}
+
+		ChallengeTimeLimitSeconds: {
+			Label: Challenge Time Limit (seconds)
+			Tooltip: Time allowed by the time limit challenge
+		}
+
+		ChallengeMaxHits: {
+			Label: Challenge Max Hits
+			Tooltip: Hits allowed by the hit limit challenge
+		}
+
 		GlassPlayerMaxHealthReduction: {
 			Label: Glass Player Max Health Reduction
 			Tooltip: ""
@@ -358,13 +860,43 @@ Configs: {
 			Label: Pause while selecting
 		}
 
+		AutoOpenRewards: {
+			Tooltip: Opens reward choices as soon as it is safe instead of waiting for the keybind or button
+			Label: Open rewards automatically
+		}
+
+		ShowOverlay: {
+			Tooltip: Shows the boss challenge and side objectives on screen. Hold Alt to drag it, click an eye to hide that line and open your inventory to show it again
+			Label: Show challenge and objective overlay
+		}
+
+		UiScale: {
+			Tooltip: Size of this mod's UI in percent. It already grows and shrinks with your screen size, and ignores the game's own UI scale
+			Label: UI scale
+		}
+
+		EffectButtonsPosition: {
+			Tooltip: Set by holding Alt and dragging the buttons, 0 on both resets it
+			Label: Talent and curse buttons position
+		}
+
+		RewardButtonPosition: {
+			Tooltip: Set by holding Alt and dragging the button, 0 on both resets it
+			Label: Rewards button position
+		}
+
+		OverlayPosition: {
+			Tooltip: Set by dragging the overlay
+			Label: Overlay position
+		}
+
 		DisplayName: Client Config
 	}
 }
 
 Buffs: {
 	IfritsWrath: {
-		Description: Mods.CursedAscension.Buffs.IfritsWrath.Description
+		Description: Burning for {0} damage per second.
 		DisplayName: Ifrits Wrath
 	}
 
@@ -373,19 +905,53 @@ Buffs: {
 		DisplayName: Curse Of Shiva
 	}
 
+	HealCooldown: {
+		Description: You can't use your heal ability again yet.
+		DisplayName: Heal Cooldown
+	}
+
+	TeleportCooldown: {
+		Description: You can't teleport again yet.
+		DisplayName: Teleport Cooldown
+	}
+
+	FrozenSolid: {
+		Description: Frozen in place.
+		DisplayName: Frozen Solid
+	}
+
 	BurningRage: {
 		Description: Enraged enemies burn you dealing {0} dps.
 		DisplayName: Burning Rage
+	}
+
+	ShadowGrip: {
+		DisplayName: Shadow Grip
+		Description: Mods.CursedAscension.Buffs.ShadowGrip.Description
 	}
 }
 
 Keybinds: {
 	"Heal ability.DisplayName": Heal ability
 	Teleport.DisplayName: Teleport
+	"Open rewards.DisplayName": Open rewards
+	"Ground mount.DisplayName": Ground mount
+	"Flying mount.DisplayName": Flying mount
 	GravityControl.DisplayName: Gravity Control
 }
 
 KeybindPlayer: {
 	HealKeybind: Mods.CursedAscension.KeybindPlayer.HealKeybind
 	TeleportKeybind: Mods.CursedAscension.KeybindPlayer.TeleportKeybind
+}
+
+Projectiles: {
+	BoneHand.DisplayName: Bone Hand
+	CrystalQuakeWave.DisplayName: Crystal Quake Wave
+	Decoy.DisplayName: Decoy
+	DroneCompanion.DisplayName: Drone Companion
+	LightCompanion.DisplayName: Light Companion
+	PrismaticBolt.DisplayName: Prismatic Bolt
+	ProbeCompanion.DisplayName: Probe Companion
+	Shade.DisplayName: Shade
 }

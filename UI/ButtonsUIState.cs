@@ -1,88 +1,144 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Graphics;
 using Terraria;
 using Terraria.GameContent.UI.Elements;
+using Terraria.GameInput;
 using Terraria.ModLoader;
 using Terraria.UI;
 namespace CursedAscension;
 
 public class ButtonsUIState : UIState
 {
-    UiButton resetButton;
     UiButton talentButton;
     UiButton curseButton;
-    UIEffectList talentList;
-    UIEffectList curseList;
+    UiButton rewardButton;
+    UITextList talentList;
+    UITextList curseList;
+    UITextList[] lists;
+    public EffectChooser EffectChooser;
+    public OverlayPanel Overlay;
     CursedAscensionSystem sys;
     Texture2D highlight = null;
+
+    // Right of the inventory
+    const float ButtonsMinLeft = 580f;
+    const float RewardButtonTop = 14f;
+    const float EffectButtonsTop = 64f;
 
 
     public override void OnInitialize()
     {
         sys = ModContent.GetInstance<CursedAscensionSystem>();
-        resetButton = new UiButton("Reset Effects");
-        resetButton.SetPos(0, 0, 0.33f, 0.025f);
-        resetButton.SetSize(100, 20);
-        resetButton.OnLeftClick += ResetEffects;
-        Append(resetButton);
-
         talentButton = new UiButton("Show Talents");
-        talentButton.SetPos(0, 0, 0.43f, 0.025f);
         talentButton.SetSize(100, 20);
-        talentButton.OnLeftClick += ShowTalents;
-        Append(talentButton);
+        talentButton.OnLeftClick += (_, _) => ToggleList(talentList);
 
         curseButton = new UiButton("Show Curses");
-        curseButton.SetPos(0, 0, 0.53f, 0.025f);
         curseButton.SetSize(100, 20);
-        curseButton.OnLeftClick += ShowCurses;
-        Append(curseButton);
+        curseButton.OnLeftClick += (_, _) => ToggleList(curseList);
 
-        talentList = new(RewardType.Talent);
-        talentList.Left.Percent = 0.25f;
-        talentList.Top.Percent = 0.25f;
-        talentList.Width.Set(0, 0.5f);
-        talentList.Height.Set(0, 0.5f);
-        talentList.Disable();
-        Append(talentList);
+        rewardButton = new UiButton("Rewards");
+        rewardButton.SetSize(100, 20);
+        rewardButton.OnLeftClick += OpenRewards;
 
-        curseList = new(RewardType.Curse);
-        curseList.Left.Percent = 0.25f;
-        curseList.Top.Percent = 0.25f;
-        curseList.Width.Set(0, 0.5f);
-        curseList.Height.Set(0, 0.5f);
-        curseList.Disable();
-        Append(curseList);
-    }
-    
-    
-    
-    
-    void ResetEffects(UIMouseEvent evt, UIElement listeningElement)
-    {
-        ModContent.GetInstance<CursedAscensionSystem>().ResetProgress();
+        Append(new ButtonBar(config => config.EffectButtonsPosition, (config, position) => config.EffectButtonsPosition = position,
+            (parent, width) => new Vector2(Math.Max(ButtonsMinLeft * UiSystem.GameUiScale / Main.UIScale, (parent.Width - width) / 2f), EffectButtonsTop), talentButton, curseButton));
+        Append(new ButtonBar(config => config.RewardButtonPosition, (config, position) => config.RewardButtonPosition = position,
+            (parent, width) => new Vector2((parent.Width - width) / 2f, RewardButtonTop), rewardButton));
+        Overlay = new OverlayPanel();
+        Append(Overlay);
+
+        talentList = AddList(new UITextList(() => GetEffectLines(RewardType.Talent)));
+        curseList = AddList(new UITextList(() => GetEffectLines(RewardType.Curse)));
+        EffectChooser = AddList(new EffectChooser());
+        lists = new[] { talentList, curseList };
     }
 
-    void ShowTalents(UIMouseEvent evt, UIElement listeningElement)
+    public override void Update(GameTime gameTime)
     {
-        curseList.Disable();
-        talentList.Toggle();
-        if (!talentList.Disabled)
+        // Only show the buttons alongside the inventory
+        bool visible = Main.playerInventory;
+        talentButton.Disabled = !visible;
+        curseButton.Disabled = !visible;
+        if (!visible)
         {
-            talentList.UpdateList();
+            foreach (UITextList list in lists)
+            {
+                list.Disable();
+            }
+        }
+        UpdateRewardButton();
+        base.Update(gameTime);
+    }
+
+    void UpdateRewardButton()
+    {
+        int count = ModContent.GetInstance<CursedAscensionSystem>().GetPendingCount(Main.LocalPlayer.GetModPlayer<RoguelikePlayer>());
+        rewardButton.Disabled = count == 0;
+        string text = $"Rewards ({count})";
+        if (rewardButton.Text != text)
+        {
+            rewardButton.SetText(text);
+            rewardButton.Recalculate();
         }
     }
 
-    void ShowCurses(UIMouseEvent evt, UIElement listeningElement)
+    void OpenRewards(UIMouseEvent evt, UIElement listeningElement)
     {
-        talentList.Disable();
-        curseList.Toggle();
-        if (!curseList.Disabled)
+        ModContent.GetInstance<CursedAscensionSystem>().OpenRewards(Main.LocalPlayer);
+    }
+
+    static IEnumerable<UIText> GetEffectLines(RewardType rewardType)
+    {
+        ModContent.GetInstance<CursedAscensionSystem>().TryGetProgress(Main.LocalPlayer, out PlayerProgress progress);
+        return GetEffectLines("Personal", rewardType, progress?.Effects.Values ?? Enumerable.Empty<WorldEffect>())
+            .Concat(GetEffectLines("World", rewardType, CursedAscensionSystem.WorldEffects.Values));
+    }
+
+    static IEnumerable<UIText> GetEffectLines(string header, RewardType rewardType, IEnumerable<WorldEffect> effects)
+    {
+        return EffectLibrary.SortByRarity(effects, effect => effect.Effect).Where(effect => effect.Effect.RewardType == rewardType)
+            .Select(effect => new EffectLine(effect))
+            .Prepend(new UIText($"--- {header} ---"));
+    }
+
+    T AddList<T>(T list) where T : UITextList
+    {
+        list.Left.Percent = 0.25f;
+        list.Top.Percent = 0.25f;
+        list.Width.Set(0, 0.5f);
+        list.Height.Set(0, 0.5f);
+        list.Disable();
+        Append(list);
+        return list;
+    }
+
+    void ToggleList(UITextList toggled)
+    {
+        foreach (UITextList list in lists)
         {
-            curseList.UpdateList();
+            if (list != toggled)
+            {
+                list.Disable();
+            }
+        }
+        toggled.Toggle();
+        if (!toggled.Disabled)
+        {
+            toggled.UpdateList();
+        }
+    }
+
+    // The overlay is drawn separately, behind the inventory
+    protected override void DrawChildren(SpriteBatch spriteBatch)
+    {
+        foreach (UIElement element in Elements.Where(element => element != Overlay))
+        {
+            element.Draw(spriteBatch);
         }
     }
 
@@ -125,15 +181,16 @@ public class ButtonsUIState : UIState
     }
 }
 
-class UIEffectList : DraggableUIPanel
+public class UITextList : DraggableUIPanel
 {
     public UIList list;
     public UIScrollbar scrollbar;
-    public RewardType RewardType;
+    protected Func<IEnumerable<UIText>> getLines;
+    const float LineHeight = 50f;
 
-    public UIEffectList(RewardType rewardType)
+    public UITextList(Func<IEnumerable<UIText>> getLines)
     {
-        RewardType = rewardType;
+        this.getLines = getLines;
     }
 
     public override void OnInitialize()
@@ -141,6 +198,7 @@ class UIEffectList : DraggableUIPanel
         base.OnInitialize();
         
         list = new UIList();
+        list.ManualSortMethod = _ => { };
         list.Left.Set(20, 0f);
         list.Top.Set(0, 0);
         list.Width.Set(-20, 1f);
@@ -157,43 +215,27 @@ class UIEffectList : DraggableUIPanel
         Append(scrollbar);
 
         list.SetScrollbar(scrollbar);
-
-        float height = scrollbar.GetInnerDimensions().Height;
-        foreach (var kvp in CursedAscensionSystem.WorldEffects)
-        {
-
-            UIText entry = new UIText(kvp.Key.ToString());
-            entry.Height.Set(height * 0.1f, 0f);
-            entry.Width.Set(0, 1f);
-            entry.HAlign = 0;
-            list.Add(entry);
-        }
-
     }
 
     public void UpdateList()
     {
         
         list.Clear();
-        float height = scrollbar.GetInnerDimensions().Height;
-        foreach (var kvp in CursedAscensionSystem.WorldEffects)
+        foreach (UIText entry in getLines())
         {
-            if (kvp.Value.Effect.RewardType == RewardType)
-            {
-                UIText entry = new UIText($"{EffectLibrary.EffectNames.GetValueOrDefault(kvp.Key,"Name not found")} : {kvp.Value.Count}");
-                entry.Height.Set(height * 0.1f, 0f);
-                entry.Width.Set(0, 1f);
-                entry.HAlign = 0;
-                list.Add(entry);
-            }
-
+            entry.Height.Set(LineHeight, 0f);
+            entry.Width.Set(0, 1f);
+            entry.HAlign = 0;
+            list.Add(entry);
         }
     }
 
     public override void Update(GameTime gameTime)
     {
         base.Update(gameTime);
-       // DrawDebugHitbox(new BasicDebugDrawer(Main.graphics.GraphicsDevice), 0.5f);
-
+        if (!Disabled && ContainsPoint(Main.MouseScreen))
+        {
+            PlayerInput.LockVanillaMouseScroll("CursedAscension/TextList");
+        }
     }
 }

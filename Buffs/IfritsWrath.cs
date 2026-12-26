@@ -2,11 +2,14 @@
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
+using Terraria.Localization;
 using Terraria.ModLoader;
 namespace CursedAscension.Buffs;
 
 public class IfritsWrath : ModBuff
 {
+    public override LocalizedText Description => base.Description.WithFormatArgs(CAConfigData.IfritDpsDisplay);
+
     public override void SetStaticDefaults()
     {
         Main.debuff[Type] = true;
